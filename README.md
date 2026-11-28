@@ -16,8 +16,9 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **Escritório**: LibreOffice, com verificação ortográfica em português, ONLYOFFICE, que abre os `.docx` com a mesma cara do Word, e Joplin, para notas. Vêm também as fontes Arial, Times New Roman e Verdana, e equivalentes do Calibri e do Cambria.
 - **PDF**: PDF Arranger e PDFsam, para juntar, separar e reordenar páginas; OCRmyPDF, que torna pesquisável o PDF escaneado (português e inglês); e pdfgrep, para busca.
 - **E-mail e comunicação**: Evolution com Exchange e Microsoft 365, Microsoft Teams, Zoom, WhatsApp (ZapZap) e Telegram.
-- **KeePassXC**, para senhas, e o cliente do **OneDrive**.
-- **Impressora e scanner**, inclusive os de rede e os que funcionam sem driver.
+- **KeePassXC**, para senhas, o cliente do **OneDrive**, o Gerenciador de arquivos compactados (zip, rar, 7z) e o Discos.
+- **Impressora e scanner**, inclusive os de rede e os que funcionam sem driver, com os drivers Gutenprint, Brother a laser e Foomatic.
+- **Fontes** Noto (com emoji), DejaVu e Open Sans, além das do Word. **Bluetooth** e **atualização de firmware** (BIOS, SSD e outros).
 - **Atualização automática** semanal do sistema e dos programas. A nova versão entra no boot seguinte e não interrompe o trabalho. Se algo der errado, basta escolher a versão anterior no menu de boot.
 - **Extras** (os demais programas do [`gnome.Brewfile`](https://github.com/pedrohqb/brewfile), que dá para desligar):
   - **áudio e vídeo:** Audacity, Kdenlive e OBS Studio;
@@ -27,7 +28,9 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
   - **música e internet:** Spotify, Shortwave, qBittorrent e yt-dlp;
   - **comunicação e leitura:** Discord, BibleTime e Brasero;
   - **sistema:** Extension Manager, Mission Center, Warehouse, Flatseal e Gear Lever;
-  - **virtualização:** virt-manager, Bottles e DistroShelf (Distrobox com Podman).
+  - **virtualização:** virt-manager, Bottles, DistroShelf (Distrobox com Podman) e Waydroid, para apps de Android (rode `sudo waydroid init` uma vez);
+  - **celular:** GSConnect, que integra o celular Android ao GNOME (notificações, arquivos, área de transferência);
+  - **terminal**, como no CachyOS: btop, glances, fastfetch, duf, micro, vim, tree, pv, rsync, wget, unzip, unrar, smartmontools, hdparm, hwinfo, ethtool, pciutils, usbutils, vainfo, glxinfo, dig, adb e `locate`, mais o Impression, para gravar ISO em pendrive. Do NixOS, vêm o `nh` (`nh os switch` aplica o sistema com saída legível) e o `nvd` (mostra o que mudou entre duas versões).
 
 Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: Tessera, PJeOffice Pro, PJe-Calc, Claude e ChatGPT.
 
