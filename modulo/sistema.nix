@@ -44,7 +44,16 @@ in
     };
 
     # Impressora e scanner, inclusive os de rede e os que funcionam sem driver.
-    services.printing.enable = true;
+    services.printing = {
+      enable = true;
+      # Drivers de impressora (os mesmos do CachyOS): Gutenprint, Brother a
+      # laser e o banco do Foomatic.
+      drivers = with pkgs; [
+        gutenprint
+        brlaser
+        foomatic-db-ppds-withNonfreeDb
+      ];
+    };
     services.avahi = {
       enable = true;
       nssmdns4 = true;
@@ -63,13 +72,24 @@ in
       ++ lib.optional cfg.extras "libvirtd";
     });
 
-    # Arial, Times New Roman, Verdana etc., e equivalentes do Calibri e do Cambria.
+    # Arial, Times New Roman, Verdana etc., equivalentes do Calibri e do
+    # Cambria, e as fontes do CachyOS (Noto, com emoji e ideogramas, DejaVu e
+    # Open Sans).
     fonts.packages = with pkgs; [
       corefonts
       liberation_ttf
       carlito
       caladea
+      noto-fonts
+      noto-fonts-cjk-sans
+      noto-fonts-color-emoji
+      dejavu_fonts
+      open-sans
     ];
+
+    # Bluetooth e atualização de firmware (BIOS, SSD etc.).
+    hardware.bluetooth.enable = lib.mkDefault true;
+    services.fwupd.enable = true;
     fonts.fontDir.enable = true;
   };
 }

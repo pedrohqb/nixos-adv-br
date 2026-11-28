@@ -50,6 +50,9 @@ in
         # Senhas
         keepassxc
 
+        # Arquivos compactados (zip, rar, 7z)
+        file-roller
+
         # Nuvem
         onedrive
       ]
@@ -105,6 +108,41 @@ in
         # Virtualização (virt-manager e Podman estão mais abaixo)
         bottles
         distroshelf
+
+        # Equivalentes do CachyOS (https://github.com/pedrohqb/package-list)
+        # Monitoramento
+        btop
+        duf
+        fastfetch
+        glances
+        # Editores (o nano já vem no NixOS)
+        micro
+        vim
+        # Arquivos
+        pv
+        rsync
+        tree
+        unrar
+        unzip
+        wget
+        # Hardware e disco
+        ethtool
+        hdparm
+        hwinfo
+        pciutils
+        smartmontools
+        usbutils
+        # Vídeo (diagnóstico: vainfo e glxinfo)
+        libva-utils
+        mesa-demos
+        # Rede (dig, nslookup)
+        dnsutils
+        # Gravar ISO em pendrive (no lugar do Ventoy e do ISO Image Writer)
+        impression
+        # Android (o Waydroid está mais abaixo)
+        android-tools
+        # Próprio do NixOS: o que mudou entre duas versões do sistema
+        nvd
       ];
 
     # Evolution com suporte a Exchange e Microsoft 365 (EWS).
@@ -117,6 +155,28 @@ in
     virtualisation.libvirtd.enable = cfg.extras;
     programs.virt-manager.enable = cfg.extras;
     virtualisation.podman.enable = cfg.extras;
+
+    # Apps de Android. Depois da instalação, uma vez:
+    #   sudo waydroid init          (ou: sudo waydroid init -s GAPPS, com a Play Store)
+    virtualisation.waydroid.enable = cfg.extras;
+
+    # Celular integrado ao GNOME (o KDE Connect do CachyOS, pelo GSConnect).
+    programs.kdeconnect = lib.mkIf cfg.extras {
+      enable = true;
+      package = pkgs.gnomeExtensions.gsconnect;
+    };
+
+    # Busca de arquivos (locate), com o índice atualizado todo dia.
+    services.locate.enable = cfg.extras;
+
+    # nh: aplica e limpa o sistema com saída legível (`nh os switch`).
+    programs.nh = lib.mkIf cfg.extras {
+      enable = true;
+      flake = "/etc/nixos";
+    };
+
+    # Discos (o Gerenciador de arquivos compactados está na lista acima).
+    programs.gnome-disks.enable = true;
 
     # Não existem no nixpkgs: o Claude, e o ChatGPT para Linux.
     services.flatpak.packages = lib.optionals cfg.extras [
