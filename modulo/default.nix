@@ -10,6 +10,7 @@ in
     ./sistema.nix
     ./gnome.nix
     ./certificado.nix
+    ./navegadores.nix
     ./programas.nix
   ];
 
@@ -56,13 +57,23 @@ in
         "chromium"
         "brave"
       ];
-      description = "Navegadores em Flatpak, com os assinadores web do Tessera.";
+      description = "Navegadores nativos, com os assinadores web.";
     };
 
     assinadoresWeb = mkOption {
-      type = types.bool;
-      default = true;
-      description = "Web PKI, Softplan WebSigner e Certisign WebSigner (e-SAJ e outros).";
+      type = types.listOf (
+        types.enum [
+          "webpki"
+          "softplan"
+          "certisign"
+        ]
+      );
+      default = [
+        "webpki"
+        "softplan"
+        "certisign"
+      ];
+      description = "Assinadores web nativos: Lacuna Web PKI, Softplan WebSigner (e-SAJ) e Certisign WebSigner.";
     };
 
     pjecalc = mkEnableOption "o PJe-Calc, da Justiça do Trabalho";

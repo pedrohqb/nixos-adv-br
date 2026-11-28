@@ -22,11 +22,20 @@
       "epass2003"
     ];
 
-    # Navegadores: "firefox", "chromium", "chrome", "brave", "edge".
+    # Navegadores (nativos): "firefox", "chromium", "chrome", "brave", "edge".
     navegadores = [
       "firefox"
       "chromium"
       "brave"
+    ];
+
+    # Assinadores web (nativos), para o e-SAJ e outros sistemas. Tire os que
+    # não usar: "webpki" (Lacuna Web PKI), "softplan" (Softplan WebSigner, do
+    # e-SAJ) e "certisign" (Certisign WebSigner).
+    assinadoresWeb = [
+      "webpki"
+      "softplan"
+      "certisign"
     ];
 
     # PJe-Calc, da Justiça do Trabalho.

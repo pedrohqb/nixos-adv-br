@@ -1,5 +1,6 @@
-# Certificado digital: leitor de cartão, Tessera (drivers e assinadores web),
-# PJeOffice Pro, PJe-Calc e os navegadores em Flatpak, onde o token funciona.
+# Certificado digital: leitor de cartão, Tessera (o hub de tokens, com os
+# drivers), PJeOffice Pro e PJe-Calc. Os navegadores e os assinadores web são
+# nativos (navegadores.nix); o Tessera os atende pela aba de apps nativos.
 {
   config,
   lib,
@@ -15,14 +16,6 @@ let
     safesign = "SafeSign";
     serproid = "SerproID";
     epass2003 = "ePass2003";
-  };
-
-  navegadores = {
-    firefox = "org.mozilla.firefox";
-    chromium = "org.chromium.Chromium";
-    chrome = "com.google.Chrome";
-    brave = "com.brave.Browser";
-    edge = "com.microsoft.Edge";
   };
 
   flatpark = appId: {
@@ -50,7 +43,8 @@ in
       };
     };
 
-    # Os apps nativos (LibreOffice, Evolution, Papers) recebem os tokens pelo
+    # Os apps nativos (navegadores, LibreOffice, Evolution, Papers e os
+    # assinadores web) recebem os tokens pelo
     # p11-kit-proxy.so, que o Tessera procura em /usr/lib, onde ele fica no
     # Arch e em outras distribuições. No NixOS ele não existe ali: o link resolve.
     systemd.tmpfiles.rules = [
@@ -79,17 +73,7 @@ in
         "com.github.tchx84.Flatseal"
       ]
       ++ map (t: flatpark "io.github.pedrohqb.Tessera.Driver.${drivers.${t}}") cfg.tokens
-      ++ lib.optionals cfg.assinadoresWeb [
-        (flatpark "io.github.pedrohqb.Tessera.Signer.WebPKI")
-        (flatpark "io.github.pedrohqb.Tessera.Signer.SoftplanWebSigner")
-        (flatpark "io.github.pedrohqb.Tessera.Signer.CertisignWebSigner")
-      ]
-      ++ map (n: navegadores.${n}) cfg.navegadores
       ++ lib.optional cfg.pjecalc (flatpark "br.jus.trt8.PJeCalc");
     };
-
-    # O instalador ativa o Firefox nativo; com o Firefox em Flatpak (onde funcionam
-    # o token e os assinadores), ele sai, para não haver dois Firefox no menu.
-    programs.firefox.enable = lib.mkIf (lib.elem "firefox" cfg.navegadores) (lib.mkForce false);
   };
 }

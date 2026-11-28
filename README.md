@@ -9,10 +9,10 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **GNOME completo**, com todos os aplicativos padrão: Arquivos, Editor de Texto, Papers (PDF), Calendário, Contatos, Digitalizador de Documentos, Calculadora, Clima e os demais.
 - **Certificado digital**
   - [Tessera](https://github.com/pedrohqb/tessera), o hub de tokens e cartões, com os drivers SafeNet, SafeSign, SerproID e ePass2003. O OpenSC, que atende muitos outros tokens e cartões, já vem embutido.
-  - Os assinadores web **Web PKI**, **Softplan WebSigner** e **Certisign WebSigner**, usados no e-SAJ e em outros sistemas.
+  - Os assinadores web **Web PKI**, **Softplan WebSigner** e **Certisign WebSigner**, usados no e-SAJ e em outros sistemas, instalados de forma nativa e já ligados aos navegadores.
   - **PJeOffice Pro**, para o PJe, e, opcionalmente, o **PJe-Calc**.
   - O serviço de leitura de cartão (pcscd).
-- **Navegadores** Firefox, Chromium e Brave, em Flatpak, que é onde o token e os assinadores funcionam. O Google Chrome e o Edge são opcionais.
+- **Navegadores** Firefox, Chromium e Brave, nativos. O Google Chrome e o Edge são opcionais.
 - **Escritório**: LibreOffice, com verificação ortográfica em português, ONLYOFFICE, que abre os `.docx` com a mesma cara do Word, e Joplin, para notas. Vêm também as fontes Arial, Times New Roman e Verdana, e equivalentes do Calibri e do Cambria.
 - **PDF**: PDF Arranger e PDFsam, para juntar, separar e reordenar páginas; OCRmyPDF, que torna pesquisável o PDF escaneado (português e inglês); e pdfgrep, para busca.
 - **E-mail e comunicação**: Evolution com Exchange e Microsoft 365, Microsoft Teams, Zoom, WhatsApp (ZapZap) e Telegram.
@@ -29,7 +29,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
   - **sistema:** Extension Manager, Mission Center, Warehouse, Flatseal e Gear Lever;
   - **virtualização:** virt-manager, Bottles e DistroShelf (Distrobox com Podman).
 
-Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak, só vai o que não existe no nixpkgs (Tessera, PJeOffice Pro, PJe-Calc, Claude e ChatGPT) e os navegadores, por causa do token.
+Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: Tessera, PJeOffice Pro, PJe-Calc, Claude e ChatGPT.
 
 ## Instalação
 
@@ -53,11 +53,18 @@ sudo nix --extra-experimental-features "nix-command flakes" run github:pedrohqb/
 
 Ele pede a sua senha e leva um bom tempo na primeira vez, porque baixa os programas. Quando terminar, reinicie.
 
-Os programas em Flatpak (navegadores, Tessera e PJeOffice Pro) são instalados em segundo plano depois do boot, assim que houver internet. Pode levar alguns minutos até aparecerem no menu.
+Os programas em Flatpak (Tessera e PJeOffice Pro, entre outros) são instalados em segundo plano depois do boot, assim que houver internet. Pode levar alguns minutos até aparecerem no menu.
 
 ### 3. Configure o seu token
 
-Abra o **Tessera** e siga as instruções. Ele mostra o token conectado e ajusta os navegadores e o PJeOffice Pro.
+Abra o **Tessera** e siga as instruções. Ele mostra o token conectado e, na aba de **apps nativos**, liga o token aos navegadores, ao LibreOffice e ao Evolution, com um botão para cada um. O PJeOffice Pro fica na aba de Flatpaks.
+
+### 4. Assinadores web (e-SAJ e outros)
+
+Os programas dos assinadores já estão instalados e ligados aos navegadores. Falta só a extensão de cada um, no navegador:
+
+1. Entre no site (o e-SAJ, por exemplo). Quando ele pedir, instale a extensão da loja do navegador e reinicie o navegador.
+2. Na primeira vez, abra as configurações da extensão (Web PKI ou WebSigner), aba "Cripto Dispositivos", e marque **"Dispositivos SafeSign AET"**. No Certisign WebSigner, a opção é **"SafeSign"**. É por ela que o assinador enxerga os tokens do Tessera, de qualquer marca. Isso se faz uma vez em cada navegador.
 
 ## Opções
 
@@ -76,8 +83,8 @@ sudo nixos-rebuild switch --flake /etc/nixos
 | Opção | O que faz | Padrão |
 |---|---|---|
 | `tokens` | drivers do seu token: `"safenet"`, `"safesign"`, `"serproid"`, `"epass2003"` | todos |
-| `navegadores` | `"firefox"`, `"chromium"`, `"chrome"`, `"brave"`, `"edge"` | Firefox, Chromium e Brave |
-| `assinadoresWeb` | Web PKI e WebSigners (e-SAJ e outros) | sim |
+| `navegadores` | nativos: `"firefox"`, `"chromium"`, `"chrome"`, `"brave"`, `"edge"` | Firefox, Chromium e Brave |
+| `assinadoresWeb` | `"webpki"` (Lacuna Web PKI), `"softplan"` (Softplan WebSigner, do e-SAJ), `"certisign"` (Certisign WebSigner) | os três |
 | `pjecalc` | PJe-Calc, da Justiça do Trabalho | não |
 | `extras` | os demais programas do `gnome.Brewfile` (veja acima) | sim |
 | `atualizacaoAutomatica` | atualização semanal do sistema | sim |
@@ -94,7 +101,9 @@ Outros programas vão no `/etc/nixos/configuration.nix`, em `environment.systemP
 
 ## Perguntas frequentes
 
-**O Firefox que veio com o instalador sumiu.** É de propósito. Ele foi trocado pelo Firefox em Flatpak, que é onde o token e os assinadores funcionam. Os favoritos e senhas do antigo não passam sozinhos: exporte e importe, ou entre com a sua conta Firefox.
+**O assinador diz que o programa não está instalado.** Feche o navegador por completo e abra de novo: ele só lê os assinadores ao iniciar. Se ainda assim não funcionar, confira se o assinador está em `assinadoresWeb` e se o navegador está em `navegadores`, no `/etc/nixos/adv-br.nix`.
+
+**O site do assinador mudou de versão e a atualização falhou.** A Lacuna e a Softplan só deixam a versão mais nova no ar, no mesmo endereço. Quando sai uma versão, o nixos-adv-br precisa ser atualizado com a nova soma de verificação. Até lá, o sistema continua com a versão anterior, que segue funcionando.
 
 **Uma atualização deu problema.** Reinicie e, no menu de boot, escolha a versão anterior. Para voltar de vez a ela: `sudo nixos-rebuild switch --rollback`.
 
