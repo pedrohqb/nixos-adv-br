@@ -1,0 +1,75 @@
+# Base: Nix, atualização automática, impressora, scanner e fontes.
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+
+let
+  cfg = config.adv-br;
+in
+{
+  config = lib.mkIf cfg.enable {
+    nix = {
+      settings = {
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+        auto-optimise-store = true;
+      };
+      # Apaga versões do sistema com mais de 30 dias, uma vez por semana.
+      gc = {
+        automatic = true;
+        dates = "weekly";
+        options = "--delete-older-than 30d";
+      };
+    };
+    nixpkgs.config.allowUnfree = true;
+
+    # Atualização semanal; a nova versão entra no próximo boot.
+    system.autoUpgrade = lib.mkIf cfg.atualizacaoAutomatica {
+      enable = true;
+      flake = "/etc/nixos";
+      flags = [
+        "--update-input"
+        "nixpkgs"
+        "--update-input"
+        "nixos-adv-br"
+      ];
+      operation = "boot";
+      dates = "weekly";
+      persistent = true;
+    };
+
+    # Impressora e scanner, inclusive os de rede e os que funcionam sem driver.
+    services.printing.enable = true;
+    services.avahi = {
+      enable = true;
+      nssmdns4 = true;
+    };
+    services.ipp-usb.enable = true;
+    hardware.sane = {
+      enable = true;
+      extraBackends = [ pkgs.sane-airscan ];
+    };
+
+    users.users = lib.genAttrs cfg.usuarios (_: {
+      extraGroups = [
+        "scanner"
+        "lp"
+      ]
+      ++ lib.optional cfg.extras "libvirtd";
+    });
+
+    # Arial, Times New Roman, Verdana etc., e equivalentes do Calibri e do Cambria.
+    fonts.packages = with pkgs; [
+      corefonts
+      liberation_ttf
+      carlito
+      caladea
+    ];
+    fonts.fontDir.enable = true;
+  };
+}

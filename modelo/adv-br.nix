@@ -6,7 +6,7 @@
   adv-br = {
     enable = true;
 
-    # Quem usa o computador: ganha acesso ao scanner e à impressora.
+    # Quem usa o computador: ganha acesso ao scanner, à impressora e às VMs.
     usuarios = [ "@USUARIO@" ];
 
     # Drivers do seu token ou cartão. Deixe só o seu, se souber qual é:
@@ -26,9 +26,14 @@
     navegadores = [
       "firefox"
       "chrome"
+      "brave"
     ];
 
     # PJe-Calc, da Justiça do Trabalho.
     pjecalc = false;
+
+    # Os demais programas do gnome.Brewfile: áudio e vídeo, imagens, IA,
+    # desenvolvimento, música, virtualização e utilitários.
+    extras = true;
   };
 }

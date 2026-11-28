@@ -6,20 +6,30 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 
 ## O que vem
 
+- **GNOME completo**, com todos os aplicativos padrão: Arquivos, Editor de Texto, Papers (PDF), Calendário, Contatos, Digitalizador de Documentos, Calculadora, Clima e os demais.
 - **Certificado digital**
   - [Tessera](https://github.com/pedrohqb/tessera), o hub de tokens e cartões, com os drivers SafeNet, SafeSign, SerproID e ePass2003. O OpenSC, que atende muitos outros tokens e cartões, já vem embutido.
   - Os assinadores web **Web PKI**, **Softplan WebSigner** e **Certisign WebSigner**, usados no e-SAJ e em outros sistemas.
-  - **PJeOffice Pro**, para o PJe.
+  - **PJeOffice Pro**, para o PJe, e, opcionalmente, o **PJe-Calc**.
   - O serviço de leitura de cartão (pcscd).
-- **Navegadores** Firefox e Google Chrome, em Flatpak, que é onde o token e os assinadores funcionam. Brave e Edge são opcionais.
-- **Escritório**: LibreOffice, com verificação ortográfica em português, e ONLYOFFICE, que abre os `.docx` com a mesma cara do Word. Vêm também as fontes Arial, Times New Roman e Verdana, e equivalentes do Calibri e do Cambria.
+- **Navegadores** Firefox, Google Chrome e Brave, em Flatpak, que é onde o token e os assinadores funcionam. O Edge é opcional.
+- **Escritório**: LibreOffice, com verificação ortográfica em português, ONLYOFFICE, que abre os `.docx` com a mesma cara do Word, e Joplin, para notas. Vêm também as fontes Arial, Times New Roman e Verdana, e equivalentes do Calibri e do Cambria.
 - **PDF**: PDF Arranger e PDFsam, para juntar, separar e reordenar páginas; OCRmyPDF, que torna pesquisável o PDF escaneado (português e inglês); e pdfgrep, para busca.
-- **E-mail**: Evolution com suporte a Exchange e Microsoft 365.
-- **Comunicação**: Microsoft Teams, Zoom e WhatsApp (ZapZap).
+- **E-mail e comunicação**: Evolution com Exchange e Microsoft 365, Microsoft Teams, Zoom, WhatsApp (ZapZap) e Telegram.
+- **KeePassXC**, para senhas, e o cliente do **OneDrive**.
 - **Impressora e scanner**, inclusive os de rede e os que funcionam sem driver.
-- **KeePassXC**, para guardar senhas.
 - **Atualização automática** semanal do sistema e dos programas. A nova versão entra no boot seguinte e não interrompe o trabalho. Se algo der errado, basta escolher a versão anterior no menu de boot.
-- **Opcional**: PJe-Calc, da Justiça do Trabalho.
+- **Extras** (os demais programas do [`gnome.Brewfile`](https://github.com/pedrohqb/brewfile), que dá para desligar):
+  - **áudio e vídeo:** Audacity, Kdenlive e OBS Studio;
+  - **imagens:** GIMP, Pinta, Shotwell e GraphicsMagick;
+  - **inteligência artificial:** Claude, ChatGPT, Antigravity, Claude Code e Codex;
+  - **desenvolvimento:** Git, GitHub CLI, Node.js e Meld;
+  - **música e internet:** Spotify, Shortwave, qBittorrent e yt-dlp;
+  - **comunicação e leitura:** Discord, BibleTime e Brasero;
+  - **sistema:** Extension Manager, Mission Center, Warehouse, Flatseal e Gear Lever;
+  - **virtualização:** virt-manager, Bottles e DistroShelf (Distrobox com Podman).
+
+Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak, só vai o que não existe no nixpkgs (Tessera, PJeOffice Pro, PJe-Calc, Claude e ChatGPT) e os navegadores, por causa do token.
 
 ## Instalação
 
@@ -66,13 +76,12 @@ sudo nixos-rebuild switch --flake /etc/nixos
 | Opção | O que faz | Padrão |
 |---|---|---|
 | `tokens` | drivers do seu token: `"safenet"`, `"safesign"`, `"serproid"`, `"epass2003"` | todos |
-| `navegadores` | `"firefox"`, `"chrome"`, `"brave"`, `"edge"` | Firefox e Chrome |
+| `navegadores` | `"firefox"`, `"chrome"`, `"brave"`, `"edge"` | Firefox, Chrome e Brave |
 | `assinadoresWeb` | Web PKI e WebSigners (e-SAJ e outros) | sim |
 | `pjecalc` | PJe-Calc, da Justiça do Trabalho | não |
-| `exchange` | Evolution com Exchange e Microsoft 365 | sim |
-| `comunicacao` | Teams, Zoom e WhatsApp | sim |
+| `extras` | os demais programas do `gnome.Brewfile` (veja acima) | sim |
 | `atualizacaoAutomatica` | atualização semanal do sistema | sim |
-| `usuarios` | quem tem acesso ao scanner e à impressora | o seu usuário |
+| `usuarios` | quem tem acesso ao scanner, à impressora e às máquinas virtuais | o seu usuário |
 
 Por exemplo, para deixar só o driver do seu token SafeNet e acrescentar o PJe-Calc:
 
@@ -112,7 +121,7 @@ modules = [
 ];
 ```
 
-As opções estão em [`modulo/default.nix`](modulo/default.nix). Com `atualizacaoAutomatica`, o sistema se atualiza a partir de `/etc/nixos`. Se o seu flake estiver em outro lugar, desligue essa opção.
+As opções estão em [`modulo/default.nix`](modulo/default.nix), e o que cada parte instala, nos outros arquivos de [`modulo/`](modulo). Com `atualizacaoAutomatica`, o sistema se atualiza a partir de `/etc/nixos`. Se o seu flake estiver em outro lugar, desligue essa opção.
 
 ## Projetos relacionados
 
