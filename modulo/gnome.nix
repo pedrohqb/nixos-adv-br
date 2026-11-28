@@ -23,6 +23,18 @@ in
     services.desktopManager.gnome.enable = lib.mkDefault true;
     services.gnome.core-apps.enable = lib.mkDefault true;
 
+    # Boot gráfico com Plymouth; com o disco criptografado, a senha também é
+    # pedida nele.
+    boot = {
+      plymouth.enable = lib.mkDefault true;
+      consoleLogLevel = lib.mkDefault 3;
+      initrd.verbose = lib.mkDefault false;
+      kernelParams = [
+        "quiet"
+        "udev.log_level=3"
+      ];
+    };
+
     # Integração dos Flatpaks com o tema e as fontes do sistema.
     xdg.portal.enable = true;
 

@@ -7,6 +7,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 ## O que vem
 
 - **GNOME completo**, com todos os aplicativos padrão: Arquivos, Editor de Texto, Papers (PDF), Calendário, Contatos, Digitalizador de Documentos, Calculadora, Clima e os demais.
+- **Boot gráfico** com Plymouth, que também pede a senha do disco criptografado.
 - **Extensões do GNOME** já ligadas: Dash to Dock (dock fixa), Blur my Shell (desfoque no painel e na visão geral) e Weather O'Clock (o tempo ao lado do relógio; escolha a cidade no aplicativo Clima). Cada uma pode ser desligada no aplicativo Extensões.
 - **Certificado digital**
   - [Tessera](https://github.com/pedrohqb/tessera), o hub de tokens e cartões, com os drivers SafeNet, SafeSign, SerproID e ePass2003. O OpenSC, que atende muitos outros tokens e cartões, já vem embutido.
