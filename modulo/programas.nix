@@ -53,6 +53,9 @@ in
         # Arquivos compactados (zip, rar, 7z)
         file-roller
 
+        # Miniaturas de vídeo no Arquivos (gravações de audiência, por exemplo)
+        ffmpegthumbnailer
+
         # Nuvem
         onedrive
       ]
@@ -128,10 +131,17 @@ in
         # Hardware e disco
         ethtool
         hdparm
+        dmidecode
         hwinfo
+        lsscsi
         pciutils
+        sg3_utils
         smartmontools
         usbutils
+        # Áudio: controle por aplicativo e por saída
+        pavucontrol
+        # Disquetes e imagens FAT (mcopy, mdir)
+        mtools
         # Vídeo (diagnóstico: vainfo e glxinfo)
         libva-utils
         mesa-demos
@@ -152,7 +162,11 @@ in
     };
 
     # Máquinas virtuais e contêineres (DistroShelf/Distrobox).
-    virtualisation.libvirtd.enable = cfg.extras;
+    virtualisation.libvirtd = lib.mkIf cfg.extras {
+      enable = true;
+      # TPM emulado, que o Windows 11 exige.
+      qemu.swtpm.enable = true;
+    };
     programs.virt-manager.enable = cfg.extras;
     virtualisation.podman.enable = cfg.extras;
 
@@ -165,6 +179,9 @@ in
       enable = true;
       package = pkgs.gnomeExtensions.gsconnect;
     };
+
+    # Pastas de rede NFS (no Arquivos, pastas SMB do Windows já funcionam).
+    boot.supportedFilesystems = lib.mkIf cfg.extras [ "nfs" ];
 
     # Busca de arquivos (locate), com o índice atualizado todo dia.
     services.locate.enable = cfg.extras;

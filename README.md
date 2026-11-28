@@ -20,6 +20,8 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **E-mail e comunicação**: Evolution com Exchange e Microsoft 365, Microsoft Teams, Zoom, WhatsApp (ZapZap) e Telegram.
 - **KeePassXC**, para senhas, o cliente do **OneDrive**, o Gerenciador de arquivos compactados (zip, rar, 7z) e o Discos.
 - **Impressora e scanner**, inclusive os de rede e os que funcionam sem driver, com os drivers Gutenprint, Brother a laser e Foomatic.
+- **Impressora virtual "PDF"**, que salva na pasta PDF da pasta pessoal: serve para qualquer programa, inclusive os em Java.
+- **VPN** OpenVPN, L2TP/IPsec, Cisco AnyConnect (OpenConnect) e WireGuard, configuradas em Configurações > Rede.
 - **Fontes** Noto (com emoji), DejaVu e Open Sans, além das do Word. **Bluetooth** e **atualização de firmware** (BIOS, SSD e outros).
 - **Atualização automática** semanal do sistema e dos programas. A nova versão entra no boot seguinte e não interrompe o trabalho. Se algo der errado, basta escolher a versão anterior no menu de boot.
 - **Extras** (os demais programas do [`gnome.Brewfile`](https://github.com/pedrohqb/brewfile), que dá para desligar):

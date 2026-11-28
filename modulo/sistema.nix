@@ -59,6 +59,21 @@ in
       nssmdns4 = true;
     };
     services.ipp-usb.enable = true;
+
+    # Impressora virtual "PDF", para qualquer programa (inclusive os em Java):
+    # os arquivos vão para a pasta PDF, na pasta pessoal.
+    services.printing.cups-pdf = {
+      enable = true;
+      instances.PDF.settings.Out = "\${HOME}/PDF";
+    };
+
+    # VPN pelo NetworkManager (Configurações > Rede): OpenVPN, L2TP/IPsec e
+    # Cisco AnyConnect (OpenConnect). O WireGuard já vem.
+    networking.networkmanager.plugins = with pkgs; [
+      networkmanager-openvpn
+      networkmanager-l2tp
+      networkmanager-openconnect
+    ];
     hardware.sane = {
       enable = true;
       extraBackends = [ pkgs.sane-airscan ];
