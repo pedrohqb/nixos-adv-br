@@ -22,10 +22,10 @@
       "epass2003"
     ];
 
-    # Navegadores: "firefox", "chrome", "brave", "edge".
+    # Navegadores: "firefox", "chromium", "chrome", "brave", "edge".
     navegadores = [
       "firefox"
-      "chrome"
+      "chromium"
       "brave"
     ];
 

@@ -14,6 +14,7 @@ let
 
   navegadores = {
     firefox = "org.mozilla.firefox";
+    chromium = "org.chromium.Chromium";
     chrome = "com.google.Chrome";
     brave = "com.brave.Browser";
     edge = "com.microsoft.Edge";

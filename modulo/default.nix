@@ -45,6 +45,7 @@ in
       type = types.listOf (
         types.enum [
           "firefox"
+          "chromium"
           "chrome"
           "brave"
           "edge"
@@ -52,7 +53,7 @@ in
       );
       default = [
         "firefox"
-        "chrome"
+        "chromium"
         "brave"
       ];
       description = "Navegadores em Flatpak, com os assinadores web do Tessera.";

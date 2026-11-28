@@ -12,7 +12,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
   - Os assinadores web **Web PKI**, **Softplan WebSigner** e **Certisign WebSigner**, usados no e-SAJ e em outros sistemas.
   - **PJeOffice Pro**, para o PJe, e, opcionalmente, o **PJe-Calc**.
   - O serviço de leitura de cartão (pcscd).
-- **Navegadores** Firefox, Google Chrome e Brave, em Flatpak, que é onde o token e os assinadores funcionam. O Edge é opcional.
+- **Navegadores** Firefox, Chromium e Brave, em Flatpak, que é onde o token e os assinadores funcionam. O Google Chrome e o Edge são opcionais.
 - **Escritório**: LibreOffice, com verificação ortográfica em português, ONLYOFFICE, que abre os `.docx` com a mesma cara do Word, e Joplin, para notas. Vêm também as fontes Arial, Times New Roman e Verdana, e equivalentes do Calibri e do Cambria.
 - **PDF**: PDF Arranger e PDFsam, para juntar, separar e reordenar páginas; OCRmyPDF, que torna pesquisável o PDF escaneado (português e inglês); e pdfgrep, para busca.
 - **E-mail e comunicação**: Evolution com Exchange e Microsoft 365, Microsoft Teams, Zoom, WhatsApp (ZapZap) e Telegram.
@@ -76,7 +76,7 @@ sudo nixos-rebuild switch --flake /etc/nixos
 | Opção | O que faz | Padrão |
 |---|---|---|
 | `tokens` | drivers do seu token: `"safenet"`, `"safesign"`, `"serproid"`, `"epass2003"` | todos |
-| `navegadores` | `"firefox"`, `"chrome"`, `"brave"`, `"edge"` | Firefox, Chrome e Brave |
+| `navegadores` | `"firefox"`, `"chromium"`, `"chrome"`, `"brave"`, `"edge"` | Firefox, Chromium e Brave |
 | `assinadoresWeb` | Web PKI e WebSigners (e-SAJ e outros) | sim |
 | `pjecalc` | PJe-Calc, da Justiça do Trabalho | não |
 | `extras` | os demais programas do `gnome.Brewfile` (veja acima) | sim |
