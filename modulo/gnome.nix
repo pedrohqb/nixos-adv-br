@@ -1,10 +1,21 @@
 # GNOME com os aplicativos padrão (Arquivos, Papers, Calendário, Digitalizador
 # de Documentos etc.), mesmo que o instalador tenha sido usado com outra área
 # de trabalho.
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.adv-br;
+
+  extensoes = with pkgs.gnomeExtensions; [
+    weather-oclock # Weather O'Clock: o tempo ao lado do relógio (cidade escolhida no app Clima)
+    blur-my-shell # Blur my Shell: desfoque no painel e na visão geral
+    dash-to-dock # Dash to Dock: dock fixa
+  ];
 in
 {
   config = lib.mkIf cfg.enable {
@@ -14,5 +25,14 @@ in
 
     # Integração dos Flatpaks com o tema e as fontes do sistema.
     xdg.portal.enable = true;
+
+    # Extensões instaladas e já ligadas, como padrão do sistema: cada usuário
+    # pode desligar no aplicativo Extensões.
+    environment.systemPackages = extensoes;
+    programs.dconf.profiles.user.databases = [
+      {
+        settings."org/gnome/shell".enabled-extensions = map (e: e.extensionUuid) extensoes;
+      }
+    ];
   };
 }
