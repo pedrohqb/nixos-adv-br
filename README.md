@@ -1,5 +1,8 @@
 # nixos-adv-br
 
+> [!WARNING]
+> **Projeto descontinuado e arquivado (novembro de 2026).** Para uma estação de trabalho de advogado no Linux, o caminho recomendado é um sistema atômico pronto, como o [Bluefin](https://projectbluefin.io) ou o Fedora Silverblue, com o [Tessera](https://github.com/pedrohqb/tessera) e os programas jurídicos em Flatpak, do [FlatPark](https://github.com/flatpark/flatpark). Este repositório fica como referência, só para leitura.
+
 Estação de trabalho **NixOS para advogados**: o sistema pronto para o dia a dia da advocacia no Brasil, com certificado digital (token ou cartão), PJe, e-SAJ e os programas de escritório.
 
 Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois roda **um comando**. O resto vem sozinho e se mantém atualizado.
