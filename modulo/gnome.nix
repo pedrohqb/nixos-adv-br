@@ -34,7 +34,7 @@ let
     else if cfg.navegadores != [ ] then
       desktopNavegador.${lib.head cfg.navegadores}
     else
-      "org.gnome.Epiphany.desktop";
+      desktopNavegador.firefox;
 
   # Programas padrão por tipo de arquivo (cada usuário pode mudar em
   # Configurações > Aplicativos > Aplicativos padrão).
@@ -82,9 +82,16 @@ in
     services.desktopManager.gnome.enable = lib.mkDefault true;
     services.gnome.core-apps.enable = lib.mkDefault true;
 
-    # Terminal: o Ptyxis, no lugar do Console; ele abre direto nos contêineres
-    # do Distrobox e do Podman.
-    environment.gnome.excludePackages = [ pkgs.gnome-console ];
+    # Aplicativos padrão do GNOME que saem:
+    environment.gnome.excludePackages = with pkgs; [
+      # o Console, trocado pelo Ptyxis, que abre direto nos contêineres do
+      # Distrobox e do Podman;
+      gnome-console
+      # o GNOME Web, que não funciona com os tokens nem com os assinadores;
+      epiphany
+      # o Monitor do Sistema, que repete o Mission Center.
+      gnome-system-monitor
+    ];
 
     # Boot gráfico com Plymouth; com o disco criptografado, a senha também é
     # pedida nele.
@@ -103,7 +110,20 @@ in
 
     # Extensões instaladas e já ligadas, como padrão do sistema: cada usuário
     # pode desligar no aplicativo Extensões.
-    environment.systemPackages = extensoes ++ [ pkgs.ptyxis ];
+    environment.systemPackages = extensoes ++ [
+      pkgs.ptyxis
+      # O aplicativo Extensões vem dentro do próprio GNOME Shell: fica fora do
+      # menu, porque o Extension Manager faz o mesmo e mais.
+      (lib.hiPrio (
+        pkgs.writeTextDir "share/applications/org.gnome.Extensions.desktop" ''
+          [Desktop Entry]
+          Type=Application
+          Name=Extensions
+          Exec=gnome-extensions-app
+          NoDisplay=true
+        ''
+      ))
+    ];
     # Regras do gnome-settings-daemon, recomendadas para os ícones na barra.
     services.udev.packages = [ pkgs.gnome-settings-daemon ];
     programs.dconf.profiles.user.databases = [
