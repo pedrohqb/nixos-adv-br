@@ -39,6 +39,7 @@
           pkgs.ncurses
           pkgs.util-linux
           pkgs.findutils
+          pkgs.getent
         ];
         text = builtins.readFile ./instalar.sh;
         # O modelo vai junto, para o comando copiar para /etc/nixos.

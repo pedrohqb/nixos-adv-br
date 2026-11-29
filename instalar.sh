@@ -90,15 +90,19 @@ if [ -n "$wayland" ]; then
   resultado=0
   escolhidos=$(runuser -u "$usuario" -- env XDG_RUNTIME_DIR="/run/user/$uid" \
     WAYLAND_DISPLAY="${wayland##*/}" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
+    HOME="$(getent passwd "$usuario" | cut -d: -f6)" ZENITY_CANCEL=7 ZENITY_ESC=7 \
     zenity --list --checklist --title="$titulo" --text="$pergunta" \
     --width=900 --height=620 --separator=$'\n' \
     --ok-label="Instalar" --cancel-label="Cancelar" \
-    --column="" --column="Categoria" --column="Programas" "${linhas[@]}" 2>"$erros") || resultado=$?
+    --column="Instalar" --column="Categoria" --column="Programas" "${linhas[@]}" 2>"$erros") || resultado=$?
   if [ "$resultado" -eq 0 ]; then
     escolheu=true
-  elif [ "$resultado" -eq 1 ] && ! grep -qi 'display' "$erros"; then
-    # Cancelar ou fechar a janela (sem erro de tela).
+  elif [ "$resultado" -eq 7 ]; then
+    # Cancelar, Esc ou fechar a janela.
     cancelou=true
+  else
+    # A janela não abriu: segue com a lista no terminal.
+    echo "(A janela não abriu: $(grep -v -i 'gtk-message' "$erros" | head -n 1). Segue a lista no terminal.)"
   fi
 fi
 if [ "$escolheu" = false ] && [ "$cancelou" = false ] && [ -t 0 ] && [ -t 1 ]; then
