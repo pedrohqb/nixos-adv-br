@@ -41,7 +41,6 @@ in
       openrct2
       # Plataforma
       supertux
-      mari0
       # Tiro
       xonotic
     ];

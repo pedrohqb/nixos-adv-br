@@ -47,9 +47,8 @@ in
         # Miniaturas de vídeo no Arquivos (gravações de audiência, por exemplo)
         ffmpegthumbnailer
 
-        # Nuvem (o OneDriveGUI configura e acompanha o OneDrive pela tela)
+        # Nuvem
         onedrive
-        onedrivegui
 
         # Cópia de segurança dos arquivos (Backups do GNOME)
         deja-dup

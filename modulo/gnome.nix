@@ -95,6 +95,15 @@ in
       ];
     };
 
+    # Programas em Qt (os do KDE e outros) com a cara do GNOME, no modo
+    # escuro: o tema Adwaita para Qt 5 e Qt 6 e a integração com as
+    # configurações do GNOME (fontes, ícones, diálogos).
+    qt = {
+      enable = true;
+      platformTheme = "gnome";
+      style = "adwaita-dark";
+    };
+
     # Integração dos Flatpaks com o tema e as fontes do sistema.
     xdg.portal.enable = true;
 
@@ -130,6 +139,8 @@ in
     programs.dconf.profiles.user.databases = [
       {
         # Todos os aplicativos soltos na tela de aplicativos, sem pastas.
+      # Modo escuro.
+      settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
       settings."org/gnome/desktop/app-folders".folder-children = lib.gvariant.mkEmptyArray lib.gvariant.type.string;
       settings."org/gnome/shell" = {
           # Com `extras.celular`, também o GSConnect.

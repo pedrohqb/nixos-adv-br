@@ -7,7 +7,7 @@ O nixos-adv-br nasceu em novembro de 2026, quando o autor, advogado e usuário d
 A lista partiu de duas outras que o autor mantinha:
 
 - a dos programas que instalava sobre o Bluefin, uma variante do Fedora com GNOME ([`gnome.Brewfile`](https://github.com/pedrohqb/brewfile), também com uma lista de jogos), que deu as categorias dos extras;
-- a dos pacotes da sua instalação do CachyOS, uma distribuição derivada do Arch ([`package-list`](https://github.com/pedrohqb/package-list)), de onde vieram as ferramentas de terminal, os drivers de impressora, os jogos que faltavam na outra lista e algumas configurações, como o plugin de VPN e a impressora virtual em PDF.
+- a dos pacotes da sua instalação do CachyOS, uma distribuição derivada do Arch ([`package-list`](https://github.com/pedrohqb/package-list)), de onde vieram as ferramentas de terminal, os drivers de impressora, algumas configurações, como o plugin de VPN e a impressora virtual em PDF.
 
 Das ferramentas de terminal, ficaram só as de uso diário. As de diagnóstico de hardware, que lá serviam ao próprio instalador, saíram: no NixOS, `nix shell nixpkgs#<nome>` as traz quando for preciso.
 

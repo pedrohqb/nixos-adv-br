@@ -6,8 +6,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 
 ## O que vem
 
-- **GNOME completo**, com todos os aplicativos padrão: Arquivos, Editor de Texto, Papers (PDF), Calendário, Contatos, Digitalizador de Documentos, Calculadora, Clima, Mapas e os demais. A tela de aplicativos fica sem pastas, com tudo em ordem alfabética.
-- **Papéis de parede** da coleção [dwt1/wallpapers](https://gitlab.com/dwt1/wallpapers), baixados em segundo plano depois da instalação, com um deles, ao acaso, como padrão; os demais ficam em Configurações > Aparência.
+- **GNOME completo**, com todos os aplicativos padrão: Arquivos, Editor de Texto, Papers (PDF), Calendário, Contatos, Digitalizador de Documentos, Calculadora, Clima, Mapas e os demais. A tela de aplicativos fica sem pastas, com tudo em ordem alfabética, e o modo escuro vem ligado, também nos programas em Qt (os do KDE e outros), que ganham a cara do GNOME.
 - **Boot gráfico** com Plymouth, que também pede a senha do disco criptografado.
 - **Extensões do GNOME** já ligadas: Dash to Dock (dock fixa), Blur my Shell (desfoque no painel e na visão geral), AppIndicator (ícones de Teams, Telegram, KeePassXC e outros na barra de cima, para continuarem rodando com a janela fechada), Alphabetical App Grid (aplicativos em ordem alfabética) e Weather O'Clock (o tempo ao lado do relógio; escolha a cidade no aplicativo Clima). Cada uma pode ser desligada no aplicativo Extensões.
 - **Doca** já arrumada: Firefox, Evolution, WhatsApp (ZapZap), Spotify, KeePassXC, Claude, ChatGPT, Antigravity, Arquivos e Terminal (o que não estiver instalado não aparece). **Programas padrão** por tipo de arquivo (PDF no Papers, `.docx` no Writer, links no navegador), botões de minimizar e maximizar nas janelas e **Encerrar sessão** sempre no menu de desligar.
@@ -21,7 +20,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **Escritório**: LibreOffice, com verificação ortográfica em português, ONLYOFFICE, que abre os `.docx` com a mesma cara do Word, e Joplin, para notas. Vêm também as fontes Arial, Times New Roman e Verdana, e equivalentes do Calibri e do Cambria.
 - **PDF**: PDF Arranger e PDFsam, para juntar, separar e reordenar páginas; OCRmyPDF, que torna pesquisável o PDF escaneado (português e inglês); e pdfgrep, para busca.
 - **E-mail e comunicação**: Evolution com Exchange e Microsoft 365, Microsoft Teams, Zoom, WhatsApp (ZapZap) e Telegram.
-- **KeePassXC**, para senhas, o **OneDrive** (com o OneDriveGUI, que configura e acompanha a sincronização pela tela), o **Backups** do GNOME (cópia de segurança dos arquivos), o Gerenciador de arquivos compactados (zip, rar, 7z) e o Discos.
+- **KeePassXC**, para senhas, o cliente do **OneDrive**, o **Backups** do GNOME (cópia de segurança dos arquivos), o Gerenciador de arquivos compactados (zip, rar, 7z) e o Discos.
 - **Sistema e manutenção**: Extension Manager (extensões do GNOME), Mission Center (monitor do sistema), Warehouse (Flatpaks), Gear Lever (AppImages) e pavucontrol (som por aplicativo); no terminal, GraphicsMagick, rdfind, ripgrep e sysbench.
 - **Impressora e scanner**, inclusive os de rede e os que funcionam sem driver, com os drivers HP, Epson (inclusive EcoTank), Brother a laser, Gutenprint e Foomatic.
 - **Impressora virtual "PDF"**, que salva na pasta PDF da pasta pessoal: serve para qualquer programa, inclusive os em Java.
@@ -44,7 +43,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
   - **celular:** GSConnect, que integra o celular ao GNOME (notificações, arquivos, área de transferência), com o app KDE Connect no Android ou no iPhone;
   - **PJe-Calc**, da Justiça do Trabalho;
   - **terminal** (ligada), com as ferramentas de uso diário: btop, fastfetch, duf, micro, tree, pv, rsync, wget, unzip, unrar, lsusb, lspci e dig, mais `locate`, `nh` (`nh os switch` aplica o sistema com saída legível), `nvd` (mostra o que mudou entre duas versões) e pastas de rede NFS. Para um comando de diagnóstico que não vem instalado, `nix shell nixpkgs#hdparm` (por exemplo) o traz na hora;
-  - **jogos:** Steam (com gamescope e GameMode), Heroic, Lutris, MangoHud, GOverlay e ProtonPlus; SuperTuxKart, Extreme Tux Racer, Kolf, 0 A.D., Augustus, OpenRCT2, SuperTux, Mari0 e Xonotic.
+  - **jogos:** Steam (com gamescope e GameMode), Heroic, Lutris, MangoHud, GOverlay e ProtonPlus; SuperTuxKart, Extreme Tux Racer, Kolf, 0 A.D., Augustus, OpenRCT2, SuperTux e Xonotic.
 
 Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: o Tessera, com os drivers dos tokens e os programas dos assinadores web, o PJeOffice Pro, o PJe-Calc, o Flatseal (permissões dos Flatpaks) e, com `extras.ia`, o Claude, o ChatGPT e o Antigravity.
 
