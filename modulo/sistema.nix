@@ -67,6 +67,19 @@ in
       instances.PDF.settings.Out = "\${HOME}/PDF";
     };
 
+    # Firewall: o firewalld, como no Fedora e no Bluefin. Continua fechado para
+    # entrada; as portas que o sistema precisa (GSConnect, por exemplo) são
+    # abertas pela própria configuração. Com ele vêm as zonas por rede (casa,
+    # trabalho, pública), escolhidas em cada conexão, e o programa Firewall
+    # (firewall-config).
+    services.firewalld = {
+      enable = true;
+      package = pkgs.firewalld-gui;
+    };
+    # O firewalld trabalha sobre o nftables; as máquinas virtuais, o Podman e o
+    # Waydroid passam a usá-lo sozinhos.
+    networking.nftables.enable = true;
+
     # VPN pelo NetworkManager (Configurações > Rede): OpenVPN, L2TP/IPsec e
     # Cisco AnyConnect (OpenConnect). O WireGuard já vem.
     networking.networkmanager.plugins = with pkgs; [
