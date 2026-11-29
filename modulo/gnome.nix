@@ -102,10 +102,10 @@ in
     programs.dconf.profiles.user.databases = [
       {
         settings."org/gnome/shell" = {
-          # Com `extras`, também o GSConnect (o celular integrado ao GNOME).
+          # Com `extras.celular`, também o GSConnect.
           enabled-extensions =
             map (e: e.extensionUuid) extensoes
-            ++ lib.optional cfg.extras pkgs.gnomeExtensions.gsconnect.extensionUuid;
+            ++ lib.optional cfg.extras.celular pkgs.gnomeExtensions.gsconnect.extensionUuid;
           favorite-apps = doca;
         };
         # Botões de minimizar, maximizar e fechar, como no Bluefin e no Windows.

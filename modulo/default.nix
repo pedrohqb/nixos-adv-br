@@ -13,6 +13,7 @@ in
     ./navegadores.nix
     ./programas.nix
     ./idioma.nix
+    ./extras
   ];
 
   options.adv-br = {
@@ -79,15 +80,6 @@ in
     };
 
     pjecalc = mkEnableOption "o PJe-Calc, da Justiça do Trabalho";
-
-    extras = mkOption {
-      type = types.bool;
-      default = true;
-      description = ''
-        Os demais programas do gnome.Brewfile (https://github.com/pedrohqb/brewfile):
-        áudio e vídeo, imagens, IA, desenvolvimento, música, virtualização e utilitários.
-      '';
-    };
 
     atualizacaoAutomatica = mkOption {
       type = types.bool;

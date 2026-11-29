@@ -170,8 +170,7 @@ in
       extraGroups = [
         "scanner"
         "lp"
-      ]
-      ++ lib.optional cfg.extras "libvirtd";
+      ];
     });
 
     # Arial, Times New Roman, Verdana etc., equivalentes do Calibri e do

@@ -27,19 +27,23 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **Fontes** Noto (com emoji), DejaVu, Open Sans e equivalentes do Book Antiqua, Palatino, Bookman e Century Gothic, além das do Word. **Bluetooth**, **atualização de firmware** (BIOS, SSD e outros) e memória comprimida (zram), como no Fedora.
 - **Atualização automática** semanal do sistema e dos programas. A nova versão entra no boot seguinte e não interrompe o trabalho. Se uma atualização falhar, aparece um aviso na tela, e o sistema continua o mesmo. Se algo der errado depois, basta escolher a versão anterior no menu de boot.
 - **Pronto para máquina virtual**: as ferramentas de convidado do GNOME Boxes e do virt-manager (QEMU), do VirtualBox, do VMware e do Hyper-V já vêm ligadas, para a tela acompanhar o tamanho da janela, copiar e colar entre a VM e o computador e usar pastas compartilhadas. No QEMU, use o vídeo **Virtio** (o padrão do GNOME Boxes).
-- **Extras** (os demais programas do [`gnome.Brewfile`](https://github.com/pedrohqb/brewfile), que dá para desligar):
+- **Extras**, por categoria, como no [`gnome.Brewfile`](https://github.com/pedrohqb/brewfile) (cada uma se liga ou desliga no `adv-br.nix`; veja [Opções](#opções)):
+  - **inteligência artificial** (ligada): Claude, ChatGPT, Antigravity, Claude Code, Codex e o Antigravity CLI (`agy`, instalado pelo instalador da Google na primeira sessão e atualizado pelo próprio `agy update`);
+  - **sistema e manutenção** (ligada): Extension Manager, Mission Center, Warehouse, Gear Lever, pavucontrol, GraphicsMagick, rdfind, ripgrep e sysbench;
   - **áudio e vídeo:** Audacity, Kdenlive e OBS Studio;
-  - **imagens:** GIMP, Pinta, Shotwell e GraphicsMagick;
-  - **inteligência artificial:** Claude, ChatGPT, Antigravity, Claude Code, Codex e o Antigravity CLI (`agy`, instalado pelo instalador da Google na primeira sessão, e atualizado pelo próprio `agy update`);
+  - **comunicação:** Discord;
   - **desenvolvimento:** Git, GitHub CLI, Node.js e Meld;
-  - **música e internet:** Spotify, Shortwave, qBittorrent e yt-dlp;
-  - **comunicação e leitura:** Discord, BibleTime e Brasero;
-  - **sistema:** Extension Manager, Mission Center, Warehouse e Gear Lever;
-  - **virtualização:** virt-manager (com o token passando para dentro da VM pelo USB), Bottles, DistroShelf e Distrobox (com Podman) e Waydroid, para apps de Android (rode `sudo waydroid init` uma vez);
+  - **estudo e leitura:** BibleTime;
+  - **gravação de mídias:** Brasero (CD, DVD e Blu-ray) e Impression (ISO em pendrive);
+  - **imagens e fotografia:** GIMP, Pinta e Shotwell;
+  - **internet:** qBittorrent e yt-dlp;
+  - **música e rádio:** Spotify e Shortwave;
+  - **virtualização e contêineres:** virt-manager (com o TPM do Windows 11 e o token passando para dentro da VM pelo USB), Bottles, DistroShelf e Distrobox (com Podman) e Waydroid, para apps de Android (rode `sudo waydroid init` uma vez);
   - **celular:** GSConnect, que integra o celular Android ao GNOME (notificações, arquivos, área de transferência);
-  - **terminal**, como no CachyOS, só os de uso diário: btop, fastfetch, duf, micro, tree, pv, rsync, wget, unzip, unrar, lsusb, lspci, dig, adb e `locate`, mais o pavucontrol e o Impression, para gravar ISO em pendrive. Do NixOS, vêm o `nh` (`nh os switch` aplica o sistema com saída legível) e o `nvd` (mostra o que mudou entre duas versões). Para um comando de diagnóstico que não vem instalado, `nix shell nixpkgs#hdparm` (por exemplo) o traz na hora.
+  - **terminal**, como no CachyOS, só os de uso diário: btop, fastfetch, duf, micro, tree, pv, rsync, wget, unzip, unrar, lsusb, lspci e dig, mais `locate`, `nh` (`nh os switch` aplica o sistema com saída legível), `nvd` (mostra o que mudou entre duas versões) e pastas de rede NFS. Para um comando de diagnóstico que não vem instalado, `nix shell nixpkgs#hdparm` (por exemplo) o traz na hora;
+  - **jogos**, como no [`jogos.Brewfile`](https://github.com/pedrohqb/brewfile) e no CachyOS: Steam (com gamescope e GameMode), Heroic, Lutris, MangoHud, GOverlay e ProtonPlus; SuperTuxKart, Extreme Tux Racer, Kolf, 0 A.D., Augustus, OpenRCT2, SuperTux, Mari0 e Xonotic.
 
-Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: o Tessera, com os drivers dos tokens e os programas dos assinadores web, o PJeOffice Pro (que abre sozinho com o GNOME, como o PJe exige), o PJe-Calc, o Flatseal (permissões dos Flatpaks) e, com `extras`, o Claude e o ChatGPT.
+Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: o Tessera, com os drivers dos tokens e os programas dos assinadores web, o PJeOffice Pro (que abre sozinho com o GNOME, como o PJe exige), o PJe-Calc, o Flatseal (permissões dos Flatpaks) e, com `extras.ia`, o Claude e o ChatGPT.
 
 ## Instalação
 
@@ -96,7 +100,7 @@ sudo nixos-rebuild switch --flake /etc/nixos#adv-br
 | `navegadores` | nativos: `"firefox"`, `"chromium"`, `"chrome"`, `"brave"`, `"edge"` | Firefox, Chromium e Brave |
 | `assinadoresWeb` | `"webpki"` (Lacuna Web PKI), `"softplan"` (Softplan WebSigner, do e-SAJ), `"certisign"` (Certisign WebSigner) | os três |
 | `pjecalc` | PJe-Calc, da Justiça do Trabalho | não |
-| `extras` | os demais programas do `gnome.Brewfile` (veja acima) | sim |
+| `extras` | programas além da instalação básica, por categoria: `ia`, `sistema`, `audioVideo`, `comunicacao`, `desenvolvimento`, `estudo`, `gravacao`, `imagens`, `internet`, `musica`, `virtualizacao`, `celular`, `terminal` e `jogos` (veja acima); `extras = true;` liga todas | só `ia` e `sistema` |
 | `atualizacaoAutomatica` | atualização semanal do sistema | sim |
 | `usuarios` | quem tem acesso ao scanner, à impressora e às máquinas virtuais | o seu usuário |
 
@@ -105,6 +109,13 @@ Por exemplo, para deixar só o driver do seu token SafeNet e acrescentar o PJe-C
 ```nix
 tokens = [ "safenet" ];
 pjecalc = true;
+```
+
+Ou, para ligar os jogos e as máquinas virtuais:
+
+```nix
+extras.jogos = true;
+extras.virtualizacao = true;
 ```
 
 Outros programas vão no `/etc/nixos/configuration.nix`, em `environment.systemPackages`. Os nomes estão em <https://search.nixos.org/packages>.

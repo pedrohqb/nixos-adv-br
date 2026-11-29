@@ -41,8 +41,23 @@
     # PJe-Calc, da Justiça do Trabalho.
     pjecalc = false;
 
-    # Os demais programas do gnome.Brewfile: áudio e vídeo, imagens, IA,
-    # desenvolvimento, música, virtualização e utilitários.
-    extras = true;
+    # Programas além da instalação básica, por categoria (true liga, false
+    # desliga). `extras = true;` liga todas de uma vez.
+    extras = {
+      ia = true; # Claude, ChatGPT, Antigravity, Claude Code, Codex e agy
+      sistema = true; # Extension Manager, Mission Center, Warehouse, Gear Lever e utilitários
+      audioVideo = false; # Audacity, Kdenlive e OBS Studio
+      comunicacao = false; # Discord
+      desenvolvimento = false; # Git, GitHub CLI, Node.js e Meld
+      estudo = false; # BibleTime
+      gravacao = false; # Brasero (CD, DVD e Blu-ray) e Impression (ISO em pendrive)
+      imagens = false; # GIMP, Pinta e Shotwell
+      internet = false; # qBittorrent e yt-dlp
+      musica = false; # Spotify e Shortwave
+      virtualizacao = false; # virt-manager, Bottles, DistroShelf, Podman e Waydroid
+      celular = false; # GSConnect: o celular Android integrado ao GNOME
+      terminal = false; # btop, fastfetch, micro, tree, rsync e outros, locate, nh e nvd
+      jogos = false; # Steam, Heroic, Lutris e jogos livres (SuperTuxKart, 0 A.D. etc.)
+    };
   };
 }
