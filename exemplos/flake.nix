@@ -5,7 +5,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixos-adv-br = {
-      url = "github:pedrohqb/nixos-adv-br";
+      url = "github:pedrohqb/nixos-adv-br/estavel";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # (+) O Home Manager, da mesma versão do NixOS.

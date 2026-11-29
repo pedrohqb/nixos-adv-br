@@ -48,12 +48,6 @@ in
       flake = "/etc/nixos#adv-br";
       # Com flake, não há canal a atualizar.
       upgrade = false;
-      flags = [
-        "--update-input"
-        "nixpkgs"
-        "--update-input"
-        "nixos-adv-br"
-      ];
       operation = "boot";
       dates = "weekly";
       persistent = true;
@@ -68,6 +62,9 @@ in
     ];
     systemd.services.nixos-upgrade = lib.mkIf cfg.atualizacaoAutomatica {
       onFailure = [ "adv-br-atualizacao-falhou.service" ];
+      # Antes de montar a nova versão, atualiza no flake.lock o NixOS e o
+      # nixos-adv-br (os demais, como o Home Manager, também, se houver).
+      preStart = "${config.nix.package}/bin/nix flake update --flake /etc/nixos";
       postStart = "rm -f ${marcaFalha}";
       # Sem internet, a atualização fica para a próxima vez, sem aviso de falha.
       serviceConfig.ExecCondition = "${pkgs.networkmanager}/bin/nm-online -q -t 60";

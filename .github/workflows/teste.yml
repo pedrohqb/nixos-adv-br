@@ -1,0 +1,25 @@
+# A cada mudança no main, avalia o nixos-adv-br (testes/avaliar.sh) e, se
+# tudo der certo, avança o ramo `estavel`, que é o que os computadores usam
+# na instalação e na atualização semanal. Um erro no main não chega a eles.
+name: Teste
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: cachix/install-nix-action@v31
+      - name: Avalia
+        run: testes/avaliar.sh
+      - name: Avança o ramo estavel
+        run: git push origin HEAD:refs/heads/estavel

@@ -1,11 +1,11 @@
 # Acrescenta o nixos-adv-br a um NixOS recém-instalado pelo instalador gráfico.
-# Uso: sudo nix --extra-experimental-features "nix-command flakes" run --refresh github:pedrohqb/nixos-adv-br
+# Uso: sudo nix --extra-experimental-features "nix-command flakes" run --refresh github:pedrohqb/nixos-adv-br/estavel
 
 dir=/etc/nixos
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "Rode com sudo:"
-  echo '  sudo nix --extra-experimental-features "nix-command flakes" run --refresh github:pedrohqb/nixos-adv-br'
+  echo '  sudo nix --extra-experimental-features "nix-command flakes" run --refresh github:pedrohqb/nixos-adv-br/estavel'
   exit 1
 fi
 

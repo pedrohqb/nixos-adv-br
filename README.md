@@ -62,7 +62,7 @@ Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só 
 Conecte-se à internet, abra o **Console** (o terminal do GNOME) e rode:
 
 ```
-sudo nix --extra-experimental-features "nix-command flakes" run --refresh github:pedrohqb/nixos-adv-br
+sudo nix --extra-experimental-features "nix-command flakes" run --refresh github:pedrohqb/nixos-adv-br/estavel
 ```
 
 Ele pede a sua senha e leva um bom tempo na primeira vez, porque baixa os programas. Quando terminar, reinicie.
@@ -140,7 +140,8 @@ Senhas, códigos de verificação e QR codes continuam sendo feitos por você, n
 
 **Quero atualizar agora, sem esperar a semana.** Rode:
 ```
-sudo nixos-rebuild switch --flake /etc/nixos#adv-br --update-input nixpkgs --update-input nixos-adv-br
+sudo nix flake update --flake /etc/nixos
+sudo nixos-rebuild switch --flake /etc/nixos#adv-br
 ```
 
 **Quero desfazer a instalação.** Rode `sudo rm /etc/nixos/flake.nix /etc/nixos/flake.lock /etc/nixos/adv-br.nix` e depois `sudo nixos-rebuild switch`. O sistema volta a ser o do instalador. Ficam para trás os programas em Flatpak (remova-os no Warehouse ou com `flatpak uninstall --all`) e o link `/usr/lib/p11-kit-proxy.so`.
@@ -151,7 +152,7 @@ Acrescente a entrada e o módulo ao seu `flake.nix`:
 
 ```nix
 inputs.nixos-adv-br = {
-  url = "github:pedrohqb/nixos-adv-br";
+  url = "github:pedrohqb/nixos-adv-br/estavel";
   inputs.nixpkgs.follows = "nixpkgs";
 };
 # ...
@@ -162,6 +163,10 @@ modules = [
 ```
 
 As opções estão em [`modulo/default.nix`](modulo/default.nix), e o que cada parte instala, nos outros arquivos de [`modulo/`](modulo). Com `atualizacaoAutomatica`, o sistema se atualiza a partir de `/etc/nixos`. Se o seu flake estiver em outro lugar, desligue essa opção.
+
+## Desenvolvimento
+
+O trabalho é feito no ramo `main`. A cada mudança, o GitHub Actions avalia o projeto como num NixOS recém-instalado, em várias combinações de opções ([`testes/avaliar.sh`](testes/avaliar.sh)); se tudo der certo, o ramo `estavel` avança. É o `estavel` que os computadores usam na instalação e na atualização semanal.
 
 ## Projetos relacionados
 

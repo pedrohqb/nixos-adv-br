@@ -32,10 +32,12 @@ let
 in
 {
   config = lib.mkIf cfg.enable {
-    programs.firefox = lib.mkIf (lib.elem "firefox" cfg.navegadores) {
-      enable = true;
-      nativeMessagingHosts.packages = lib.optional (cfg.assinadoresWeb != [ ]) manifestos;
-    };
+    # O Firefox segue a lista `navegadores`, mesmo que o instalador gráfico o
+    # tenha ligado no configuration.nix (por isso a prioridade maior).
+    programs.firefox.enable = lib.mkOverride 90 (lib.elem "firefox" cfg.navegadores);
+    programs.firefox.nativeMessagingHosts.packages = lib.optional (
+      lib.elem "firefox" cfg.navegadores && cfg.assinadoresWeb != [ ]
+    ) manifestos;
 
     environment.systemPackages = map (n: pacotes.${n}) chromiums;
 
