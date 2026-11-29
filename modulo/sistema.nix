@@ -129,6 +129,14 @@ in
       enable = true;
       package = pkgs.firewalld-gui;
     };
+    # Sem o ícone do firewall na barra (o firewall-applet): o programa Firewall
+    # continua no menu de aplicativos.
+    environment.etc."xdg/autostart/firewall-applet.desktop".text = ''
+      [Desktop Entry]
+      Type=Application
+      Name=Firewall Applet
+      Hidden=true
+    '';
     # O firewalld trabalha sobre o nftables; as máquinas virtuais, o Podman e o
     # Waydroid passam a usá-lo sozinhos.
     networking.nftables.enable = true;
