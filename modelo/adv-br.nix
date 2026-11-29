@@ -1,5 +1,5 @@
 # Suas escolhas no nixos-adv-br. Depois de mudar algo, aplique com:
-#   sudo nixos-rebuild switch --flake /etc/nixos
+#   sudo nixos-rebuild switch --flake /etc/nixos#adv-br
 # Todas as opções estão explicadas no README:
 #   https://github.com/pedrohqb/nixos-adv-br#opções
 {

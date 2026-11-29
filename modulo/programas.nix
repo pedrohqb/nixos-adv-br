@@ -25,6 +25,7 @@ in
         # Escritório, com verificação ortográfica em português
         libreoffice-fresh
         hunspellDicts.pt_BR
+        hunspellDicts.en_US
         hyphenDicts.pt_BR
         onlyoffice-desktopeditors
         joplin-desktop
@@ -33,12 +34,7 @@ in
         pdfarranger
         pdfsam-basic
         ocrmypdf
-        (tesseract.override {
-          enableLanguages = [
-            "por"
-            "eng"
-          ];
-        })
+        tesseract
         pdfgrep
 
         # Comunicação (o Evolution está mais abaixo)
@@ -56,8 +52,12 @@ in
         # Miniaturas de vídeo no Arquivos (gravações de audiência, por exemplo)
         ffmpegthumbnailer
 
-        # Nuvem
+        # Nuvem (o OneDriveGUI configura e acompanha o OneDrive pela tela)
         onedrive
+        onedrivegui
+
+        # Cópia de segurança dos arquivos (Backups do GNOME)
+        deja-dup
       ]
       ++ lib.optionals cfg.extras [
         # Áudio e Vídeo
@@ -113,6 +113,7 @@ in
         # Virtualização (virt-manager e Podman estão mais abaixo)
         bottles
         distroshelf
+        distrobox
 
         # Equivalentes do CachyOS (https://github.com/pedrohqb/package-list)
         # Monitoramento
@@ -200,9 +201,9 @@ in
     programs.gnome-disks.enable = true;
 
     # Não existem no nixpkgs: o Claude, e o ChatGPT para Linux.
-    services.flatpak.packages = lib.optionals cfg.extras [
+    services.flatpak.packages = lib.mkAfter (lib.optionals cfg.extras [
       (flatpark "com.anthropic.ClaudeDesktop")
       (flatpark "com.openai.ChatGPT")
-    ];
+    ]);
   };
 }

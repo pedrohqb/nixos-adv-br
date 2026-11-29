@@ -27,12 +27,13 @@
       };
 
       # O comando de instalação:
-      #   sudo nix --extra-experimental-features "nix-command flakes" run github:pedrohqb/nixos-adv-br
+      #   sudo nix --extra-experimental-features "nix-command flakes" run --refresh github:pedrohqb/nixos-adv-br
       packages.${system}.default = pkgs.writeShellApplication {
         name = "adv-br-instalar";
         runtimeInputs = [
           pkgs.coreutils
           pkgs.gnused
+          pkgs.gnugrep
         ];
         text = builtins.readFile ./instalar.sh;
         # O modelo vai junto, para o comando copiar para /etc/nixos.

@@ -16,6 +16,7 @@ let
     safesign = "SafeSign";
     serproid = "SerproID";
     epass2003 = "ePass2003";
+    remoteid = "RemoteID";
   };
 
   flatpark = appId: {
@@ -36,6 +37,7 @@ in
       description = "p11-kit server";
       documentation = [ "man:p11-kit(8)" ];
       wantedBy = [ "default.target" ];
+      unitConfig.ConditionUser = "!@system";
       serviceConfig = {
         ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p -m 700 %t/p11-kit";
         ExecStart = "${pkgs.p11-kit.bin}/bin/p11-kit server -f -n %t/p11-kit/pkcs11 pkcs11:";
@@ -67,13 +69,28 @@ in
         enable = true;
         onCalendar = "weekly";
       };
-      packages = [
-        (flatpark "io.github.pedrohqb.Tessera")
-        (flatpark "br.jus.cnj.PJeOfficePro")
-        "com.github.tchx84.Flatseal"
-      ]
-      ++ map (t: flatpark "io.github.pedrohqb.Tessera.Driver.${drivers.${t}}") cfg.tokens
-      ++ lib.optional cfg.pjecalc (flatpark "br.jus.trt8.PJeCalc");
+      # Instalados um por um, nesta ordem, e uma falha interrompe os seguintes:
+      # primeiro o Tessera e os drivers, depois os programas da Justiça; os
+      # demais (Claude, ChatGPT) vêm por último (programas.nix).
+      packages = lib.mkBefore (
+        [ (flatpark "io.github.pedrohqb.Tessera") ]
+        ++ map (t: flatpark "io.github.pedrohqb.Tessera.Driver.${drivers.${t}}") cfg.tokens
+        ++ [ (flatpark "br.jus.cnj.PJeOfficePro") ]
+        ++ lib.optional cfg.pjecalc (flatpark "br.jus.trt8.PJeCalc")
+        ++ [ "com.github.tchx84.Flatseal" ]
+      );
     };
+
+    # O PJeOffice Pro precisa estar aberto para o PJe assinar: abre com o
+    # GNOME, na barra, assim que estiver instalado.
+    environment.etc."xdg/autostart/br.jus.cnj.PJeOfficePro.desktop".text = ''
+      [Desktop Entry]
+      Type=Application
+      Name=PJeOffice Pro
+      Exec=sh -c "flatpak info br.jus.cnj.PJeOfficePro >/dev/null 2>&1 && exec flatpak run br.jus.cnj.PJeOfficePro"
+      Icon=br.jus.cnj.PJeOfficePro
+      X-GNOME-Autostart-Delay=10
+      NoDisplay=true
+    '';
   };
 }

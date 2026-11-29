@@ -105,6 +105,8 @@ in
           enabled-extensions = map (e: e.extensionUuid) extensoes;
           favorite-apps = doca;
         };
+        # Botões de minimizar, maximizar e fechar, como no Bluefin e no Windows.
+        settings."org/gnome/desktop/wm/preferences".button-layout = "appmenu:minimize,maximize,close";
       }
     ];
   };

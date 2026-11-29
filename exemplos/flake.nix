@@ -22,9 +22,8 @@
       home-manager, # (+)
       ...
     }:
-    {
-      # Troque "nixos" pelo nome que já está no seu flake.nix.
-      nixosConfigurations."nixos" = nixpkgs.lib.nixosSystem {
+    let
+      sistema = nixpkgs.lib.nixosSystem {
         modules = [
           ./configuration.nix
           nixos-adv-br.nixosModules.default
@@ -42,6 +41,15 @@
             home-manager.users.fulano = import ./home.nix;
           }
         ];
+      };
+    in
+    {
+      # Troque "nixos" pelo nome do computador que já está no seu flake.nix.
+      nixosConfigurations = {
+        adv-br = sistema;
+      }
+      // {
+        "nixos" = sistema;
       };
     };
 }

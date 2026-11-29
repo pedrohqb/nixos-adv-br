@@ -29,6 +29,10 @@ in
         ];
         auto-optimise-store = true;
       };
+      # Instalações e atualizações em segundo plano não disputam o computador
+      # com quem está trabalhando.
+      daemonCPUSchedPolicy = lib.mkDefault "idle";
+      daemonIOSchedClass = lib.mkDefault "idle";
       # Apaga versões do sistema com mais de 30 dias, uma vez por semana.
       gc = {
         automatic = true;
@@ -41,7 +45,9 @@ in
     # Atualização semanal; a nova versão entra no próximo boot.
     system.autoUpgrade = lib.mkIf cfg.atualizacaoAutomatica {
       enable = true;
-      flake = "/etc/nixos";
+      flake = "/etc/nixos#adv-br";
+      # Com flake, não há canal a atualizar.
+      upgrade = false;
       flags = [
         "--update-input"
         "nixpkgs"
@@ -51,6 +57,7 @@ in
       operation = "boot";
       dates = "weekly";
       persistent = true;
+      randomizedDelaySec = "45min";
     };
 
     # Aviso na tela quando a atualização semanal falha. O sistema continua o
@@ -62,6 +69,8 @@ in
     systemd.services.nixos-upgrade = lib.mkIf cfg.atualizacaoAutomatica {
       onFailure = [ "adv-br-atualizacao-falhou.service" ];
       postStart = "rm -f ${marcaFalha}";
+      # Sem internet, a atualização fica para a próxima vez, sem aviso de falha.
+      serviceConfig.ExecCondition = "${pkgs.networkmanager}/bin/nm-online -q -t 60";
     };
     systemd.services.adv-br-atualizacao-falhou = lib.mkIf cfg.atualizacaoAutomatica {
       description = "Registra e avisa que a atualização do sistema falhou";
@@ -87,6 +96,7 @@ in
       wantedBy = [ "graphical-session.target" ];
       after = [ "graphical-session.target" ];
       partOf = [ "graphical-session.target" ];
+      unitConfig.ConditionUser = "!@system";
       path = [ pkgs.libnotify ];
       serviceConfig.Type = "oneshot";
       script = ''
@@ -98,35 +108,38 @@ in
 
     # Impressora e scanner, inclusive os de rede e os que funcionam sem driver.
     services.printing = {
-      enable = true;
-      # Drivers de impressora (os mesmos do CachyOS): Gutenprint, Brother a
-      # laser e o banco do Foomatic.
+      enable = lib.mkDefault true;
+      # Drivers de impressora: os do CachyOS (Gutenprint, Brother a laser e o
+      # banco do Foomatic), mais HP e Epson (inclusive as EcoTank).
       drivers = with pkgs; [
         gutenprint
         brlaser
         foomatic-db-ppds-withNonfreeDb
+        hplip
+        epson-escpr
+        epson-escpr2
       ];
     };
     services.avahi = {
-      enable = true;
+      enable = lib.mkDefault true;
       nssmdns4 = true;
     };
-    services.ipp-usb.enable = true;
+    services.ipp-usb.enable = lib.mkDefault true;
 
     # Impressora virtual "PDF", para qualquer programa (inclusive os em Java):
     # os arquivos vão para a pasta PDF, na pasta pessoal.
     services.printing.cups-pdf = {
-      enable = true;
+      enable = lib.mkDefault true;
       instances.PDF.settings.Out = "\${HOME}/PDF";
     };
 
     # Firewall: o firewalld, como no Fedora e no Bluefin. Continua fechado para
     # entrada; as portas que o sistema precisa (GSConnect, por exemplo) são
-    # abertas pela própria configuração. Com ele vêm as zonas por rede (casa,
-    # trabalho, pública), escolhidas em cada conexão, e o programa Firewall
-    # (firewall-config).
+    # abertas pela própria configuração, na zona padrão. O programa Firewall
+    # (firewall-config) permite ajustes, mas mudar uma rede de zona fecha essas
+    # portas nela.
     services.firewalld = {
-      enable = true;
+      enable = lib.mkDefault true;
       package = pkgs.firewalld-gui;
     };
     # Sem o ícone do firewall na barra (o firewall-applet): o programa Firewall
@@ -139,7 +152,7 @@ in
     '';
     # O firewalld trabalha sobre o nftables; as máquinas virtuais, o Podman e o
     # Waydroid passam a usá-lo sozinhos.
-    networking.nftables.enable = true;
+    networking.nftables.enable = lib.mkDefault true;
 
     # VPN pelo NetworkManager (Configurações > Rede): OpenVPN, L2TP/IPsec e
     # Cisco AnyConnect (OpenConnect). O WireGuard já vem.
@@ -149,7 +162,7 @@ in
       networkmanager-openconnect
     ];
     hardware.sane = {
-      enable = true;
+      enable = lib.mkDefault true;
       extraBackends = [ pkgs.sane-airscan ];
     };
 
@@ -174,21 +187,37 @@ in
       noto-fonts-color-emoji
       dejavu_fonts
       open-sans
+      # Equivalentes do Book Antiqua, Palatino, Bookman e Century Gothic.
+      gyre-fonts
     ];
 
     # Bluetooth e atualização de firmware (BIOS, SSD etc.).
     hardware.bluetooth.enable = lib.mkDefault true;
-    services.fwupd.enable = true;
+    services.fwupd.enable = lib.mkDefault true;
+
+    # Memória comprimida (zram), como no Fedora e no Bluefin.
+    zramSwap.enable = lib.mkDefault true;
+
+    # Vídeo acelerado nos processadores Intel (videochamadas gastam menos
+    # bateria).
+    hardware.graphics.extraPackages = lib.optional pkgs.stdenv.hostPlatform.isx86_64 pkgs.intel-media-driver;
+
+    # Programas em Electron (Teams, Joplin, Discord) direto no Wayland.
+    environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+    # Até 10 versões no menu de boot, para não lotar a partição de boot
+    # (pequena quando dividida com o Windows).
+    boot.loader.systemd-boot.configurationLimit = lib.mkDefault 10;
 
     # Dentro de uma máquina virtual (GNOME Boxes, virt-manager, Proxmox): a tela
     # acompanha o tamanho da janela, copiar e colar funciona entre a VM e o
     # computador, e as pastas compartilhadas aparecem. Fora de VM nada disso
     # roda. (No VirtualBox e no Hyper-V, o instalador do NixOS já liga o
     # equivalente; no VMware, o comando do nixos-adv-br.)
-    services.qemuGuest.enable = true;
-    services.spice-vdagentd.enable = true;
-    systemd.services.spice-vdagentd.unitConfig.ConditionVirtualization = "vm";
-    services.spice-webdavd.enable = true;
+    services.qemuGuest.enable = lib.mkDefault true;
+    services.spice-vdagentd.enable = lib.mkDefault true;
+    systemd.services.spice-vdagentd.unitConfig.ConditionPathExists = "/dev/virtio-ports/com.redhat.spice.0";
+    services.spice-webdavd.enable = lib.mkDefault true;
     fonts.fontDir.enable = true;
   };
 }

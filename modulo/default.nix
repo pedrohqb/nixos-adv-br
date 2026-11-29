@@ -32,6 +32,7 @@ in
           "safesign"
           "serproid"
           "epass2003"
+          "remoteid"
         ]
       );
       default = [
@@ -40,7 +41,7 @@ in
         "serproid"
         "epass2003"
       ];
-      description = "Drivers de token do Tessera a instalar.";
+      description = "Drivers de token do Tessera a instalar (\"remoteid\": certificado em nuvem da Certisign, experimental).";
     };
 
     navegadores = mkOption {

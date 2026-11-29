@@ -34,11 +34,10 @@ in
       };
     };
 
-    # Flatpak: traduções em português (e inglês) de todos os aplicativos.
-    # Sem isso, o Flatpak decide pelo idioma de quem instala, que aqui é o
-    # serviço do sistema, e pode baixar só o inglês.
+    # Flatpak: traduções em português de todos os aplicativos, mesmo que o
+    # sistema esteja em outro idioma (somam-se às do idioma do sistema).
     systemd.services.flatpak-managed-install.preStart = ''
-      ${config.services.flatpak.package}/bin/flatpak config --system --set languages "pt;en"
+      ${config.services.flatpak.package}/bin/flatpak config --system --set extra-languages "pt"
     '';
   };
 }

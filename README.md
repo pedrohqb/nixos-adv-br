@@ -9,6 +9,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **GNOME completo**, com todos os aplicativos padrão: Arquivos, Editor de Texto, Papers (PDF), Calendário, Contatos, Digitalizador de Documentos, Calculadora, Clima e os demais.
 - **Boot gráfico** com Plymouth, que também pede a senha do disco criptografado.
 - **Extensões do GNOME** já ligadas: Dash to Dock (dock fixa), Blur my Shell (desfoque no painel e na visão geral), AppIndicator (ícones de Teams, Telegram, KeePassXC e outros na barra de cima, para continuarem rodando com a janela fechada) e Weather O'Clock (o tempo ao lado do relógio; escolha a cidade no aplicativo Clima). Cada uma pode ser desligada no aplicativo Extensões.
+- **Doca** já arrumada (navegador, Arquivos, Evolution, Agenda, Writer, Calc, Papers, Tessera e PJeOffice Pro), **programas padrão** por tipo de arquivo (PDF no Papers, `.docx` no Writer, links no navegador) e botões de minimizar e maximizar nas janelas.
 - **Certificado digital**
   - [Tessera](https://github.com/pedrohqb/tessera), o hub de tokens e cartões, com os drivers SafeNet, SafeSign, SerproID e ePass2003. O OpenSC, que atende muitos outros tokens e cartões, já vem embutido.
   - Os assinadores web **Web PKI**, **Softplan WebSigner** e **Certisign WebSigner**, usados no e-SAJ e em outros sistemas, instalados de forma nativa e já ligados aos navegadores.
@@ -18,12 +19,12 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **Escritório**: LibreOffice, com verificação ortográfica em português, ONLYOFFICE, que abre os `.docx` com a mesma cara do Word, e Joplin, para notas. Vêm também as fontes Arial, Times New Roman e Verdana, e equivalentes do Calibri e do Cambria.
 - **PDF**: PDF Arranger e PDFsam, para juntar, separar e reordenar páginas; OCRmyPDF, que torna pesquisável o PDF escaneado (português e inglês); e pdfgrep, para busca.
 - **E-mail e comunicação**: Evolution com Exchange e Microsoft 365, Microsoft Teams, Zoom, WhatsApp (ZapZap) e Telegram.
-- **KeePassXC**, para senhas, o cliente do **OneDrive**, o Gerenciador de arquivos compactados (zip, rar, 7z) e o Discos.
-- **Impressora e scanner**, inclusive os de rede e os que funcionam sem driver, com os drivers Gutenprint, Brother a laser e Foomatic.
+- **KeePassXC**, para senhas, o **OneDrive** (com o OneDriveGUI, que configura e acompanha a sincronização pela tela), o **Backups** do GNOME (cópia de segurança dos arquivos), o Gerenciador de arquivos compactados (zip, rar, 7z) e o Discos.
+- **Impressora e scanner**, inclusive os de rede e os que funcionam sem driver, com os drivers HP, Epson (inclusive EcoTank), Brother a laser, Gutenprint e Foomatic.
 - **Impressora virtual "PDF"**, que salva na pasta PDF da pasta pessoal: serve para qualquer programa, inclusive os em Java.
-- **Firewall firewalld**, como no Fedora e no Bluefin: fechado para entrada, com zonas por rede (casa, trabalho, pública) e o programa Firewall para ajustes.
+- **Firewall firewalld**, como no Fedora e no Bluefin: fechado para entrada, com o programa Firewall para ajustes.
 - **VPN** OpenVPN, L2TP/IPsec, Cisco AnyConnect (OpenConnect) e WireGuard, configuradas em Configurações > Rede.
-- **Fontes** Noto (com emoji), DejaVu e Open Sans, além das do Word. **Bluetooth** e **atualização de firmware** (BIOS, SSD e outros).
+- **Fontes** Noto (com emoji), DejaVu, Open Sans e equivalentes do Book Antiqua, Palatino, Bookman e Century Gothic, além das do Word. **Bluetooth**, **atualização de firmware** (BIOS, SSD e outros) e memória comprimida (zram), como no Fedora.
 - **Atualização automática** semanal do sistema e dos programas. A nova versão entra no boot seguinte e não interrompe o trabalho. Se uma atualização falhar, aparece um aviso na tela, e o sistema continua o mesmo. Se algo der errado depois, basta escolher a versão anterior no menu de boot.
 - **Pronto para máquina virtual**: as ferramentas de convidado do GNOME Boxes e do virt-manager (QEMU), do VirtualBox, do VMware e do Hyper-V já vêm ligadas, para a tela acompanhar o tamanho da janela, copiar e colar entre a VM e o computador e usar pastas compartilhadas. No QEMU, use o vídeo **Virtio** (o padrão do GNOME Boxes).
 - **Extras** (os demais programas do [`gnome.Brewfile`](https://github.com/pedrohqb/brewfile), que dá para desligar):
@@ -33,12 +34,12 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
   - **desenvolvimento:** Git, GitHub CLI, Node.js e Meld;
   - **música e internet:** Spotify, Shortwave, qBittorrent e yt-dlp;
   - **comunicação e leitura:** Discord, BibleTime e Brasero;
-  - **sistema:** Extension Manager, Mission Center, Warehouse, Flatseal e Gear Lever;
-  - **virtualização:** virt-manager, Bottles, DistroShelf (Distrobox com Podman) e Waydroid, para apps de Android (rode `sudo waydroid init` uma vez);
+  - **sistema:** Extension Manager, Mission Center, Warehouse e Gear Lever;
+  - **virtualização:** virt-manager (com o token passando para dentro da VM pelo USB), Bottles, DistroShelf e Distrobox (com Podman) e Waydroid, para apps de Android (rode `sudo waydroid init` uma vez);
   - **celular:** GSConnect, que integra o celular Android ao GNOME (notificações, arquivos, área de transferência);
   - **terminal**, como no CachyOS: btop, glances, fastfetch, duf, micro, vim, tree, pv, rsync, wget, unzip, unrar, smartmontools, hdparm, hwinfo, ethtool, pciutils, usbutils, vainfo, glxinfo, dig, adb e `locate`, mais o Impression, para gravar ISO em pendrive. Do NixOS, vêm o `nh` (`nh os switch` aplica o sistema com saída legível) e o `nvd` (mostra o que mudou entre duas versões).
 
-Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: Tessera, PJeOffice Pro, PJe-Calc, Claude e ChatGPT.
+Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: o Tessera e os drivers dos tokens, o PJeOffice Pro (que abre sozinho com o GNOME, como o PJe exige), o PJe-Calc, o Flatseal (permissões dos Flatpaks) e, com `extras`, o Claude e o ChatGPT.
 
 ## Instalação
 
@@ -57,7 +58,7 @@ Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só 
 Conecte-se à internet, abra o **Console** (o terminal do GNOME) e rode:
 
 ```
-sudo nix --extra-experimental-features "nix-command flakes" run github:pedrohqb/nixos-adv-br
+sudo nix --extra-experimental-features "nix-command flakes" run --refresh github:pedrohqb/nixos-adv-br
 ```
 
 Ele pede a sua senha e leva um bom tempo na primeira vez, porque baixa os programas. Quando terminar, reinicie.
@@ -86,12 +87,12 @@ sudo nano /etc/nixos/adv-br.nix
 Salve e aplique:
 
 ```
-sudo nixos-rebuild switch --flake /etc/nixos
+sudo nixos-rebuild switch --flake /etc/nixos#adv-br
 ```
 
 | Opção | O que faz | Padrão |
 |---|---|---|
-| `tokens` | drivers do seu token: `"safenet"`, `"safesign"`, `"serproid"`, `"epass2003"` | todos |
+| `tokens` | drivers do seu token: `"safenet"`, `"safesign"`, `"serproid"`, `"epass2003"` e `"remoteid"` (certificado em nuvem da Certisign, experimental) | todos, menos o RemoteID |
 | `navegadores` | nativos: `"firefox"`, `"chromium"`, `"chrome"`, `"brave"`, `"edge"` | Firefox, Chromium e Brave |
 | `assinadoresWeb` | `"webpki"` (Lacuna Web PKI), `"softplan"` (Softplan WebSigner, do e-SAJ), `"certisign"` (Certisign WebSigner) | os três |
 | `pjecalc` | PJe-Calc, da Justiça do Trabalho | não |
@@ -114,7 +115,7 @@ O nixos-adv-br cuida do sistema. Para deixar também a **sua conta** pronta — 
 
 1. Copie [`exemplos/home.nix`](exemplos/home.nix) para `/etc/nixos/home.nix` e troque os dados do bloco `eu` (nome, e-mail, OAB, usuário). Apague o que não quiser.
 2. Acrescente ao seu `/etc/nixos/flake.nix` as três partes marcadas com `(+)` em [`exemplos/flake.nix`](exemplos/flake.nix), com o seu usuário no lugar de `fulano`.
-3. Aplique: `sudo nixos-rebuild switch --flake /etc/nixos`.
+3. Aplique: `sudo nixos-rebuild switch --flake /etc/nixos#adv-br`.
 
 Senhas, códigos de verificação e QR codes continuam sendo feitos por você, no próprio programa, na primeira vez: o Evolution abre o login da Microsoft; a conta Google aparece em Configurações > Contas on-line pedindo para entrar; o OneDrive pede `onedrive` no Console uma vez. As contas de e-mail e os atalhos de pastas só são criados se ainda não existirem; depois disso, você muda tudo pelo próprio programa.
 
@@ -128,10 +129,10 @@ Senhas, códigos de verificação e QR codes continuam sendo feitos por você, n
 
 **Quero atualizar agora, sem esperar a semana.** Rode:
 ```
-sudo nixos-rebuild switch --flake /etc/nixos --update-input nixpkgs --update-input nixos-adv-br
+sudo nixos-rebuild switch --flake /etc/nixos#adv-br --update-input nixpkgs --update-input nixos-adv-br
 ```
 
-**Quero desfazer a instalação.** Rode `sudo rm /etc/nixos/flake.nix /etc/nixos/flake.lock /etc/nixos/adv-br.nix` e depois `sudo nixos-rebuild switch`. O sistema volta a ser o do instalador.
+**Quero desfazer a instalação.** Rode `sudo rm /etc/nixos/flake.nix /etc/nixos/flake.lock /etc/nixos/adv-br.nix` e depois `sudo nixos-rebuild switch`. O sistema volta a ser o do instalador. Ficam para trás os programas em Flatpak (remova-os no Warehouse ou com `flatpak uninstall --all`) e o link `/usr/lib/p11-kit-proxy.so`.
 
 ## Para quem já usa NixOS com flakes
 

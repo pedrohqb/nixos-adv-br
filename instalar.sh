@@ -1,11 +1,11 @@
 # Acrescenta o nixos-adv-br a um NixOS recém-instalado pelo instalador gráfico.
-# Uso: sudo nix --extra-experimental-features "nix-command flakes" run github:pedrohqb/nixos-adv-br
+# Uso: sudo nix --extra-experimental-features "nix-command flakes" run --refresh github:pedrohqb/nixos-adv-br
 
 dir=/etc/nixos
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "Rode com sudo:"
-  echo '  sudo nix --extra-experimental-features "nix-command flakes" run github:pedrohqb/nixos-adv-br'
+  echo '  sudo nix --extra-experimental-features "nix-command flakes" run --refresh github:pedrohqb/nixos-adv-br'
   exit 1
 fi
 
@@ -17,6 +17,15 @@ fi
 if [ -e "$dir/flake.nix" ]; then
   echo "O $dir já tem um flake.nix: o nixos-adv-br já foi instalado, ou o sistema já usa flakes."
   echo "Para aplicar mudanças: sudo nixos-rebuild switch --flake $dir"
+  exit 1
+fi
+
+# O nixos-adv-br é feito para o GNOME; outra área de trabalho escolhida no
+# instalador (KDE Plasma, Xfce...) entra em conflito com ele.
+if grep -v '^[[:space:]]*#' "$dir/configuration.nix" |
+  grep -Eq 'desktopManager\.(plasma6|plasma5|xfce|cinnamon|mate|lxqt|budgie|pantheon|deepin|enlightenment|cosmic)\.enable|displayManager\.(sddm|lightdm|cosmic-greeter)\.enable'; then
+  echo "O $dir/configuration.nix tem outra área de trabalho que não o GNOME."
+  echo "Reinstale o NixOS escolhendo o GNOME no instalador gráfico."
   exit 1
 fi
 
@@ -42,7 +51,16 @@ fi
 echo "==> Aplicando a configuração (pode levar um bom tempo na primeira vez)"
 # --refresh: busca a versão atual do nixos-adv-br no GitHub, não a guardada
 # em cache pelo Nix (que vale por uma hora).
-if ! nixos-rebuild switch --refresh --flake "$dir#$host"; then
+resultado=0
+nixos-rebuild switch --refresh --flake "$dir#adv-br" || resultado=$?
+if [ "$resultado" -eq 4 ]; then
+  # A configuração entrou, mas algum serviço não subiu na hora (em geral, a
+  # instalação dos Flatpaks, que continua em segundo plano).
+  echo
+  echo "A configuração foi aplicada, mas algum serviço não iniciou."
+  echo "Os programas em Flatpak continuam sendo instalados em segundo plano."
+  echo "Reinicie o computador. Para ver o que houve: systemctl --failed"
+elif [ "$resultado" -ne 0 ]; then
   echo
   echo "A aplicação falhou. Nada mudou no sistema em uso."
   echo "Para desfazer e tentar de novo: sudo rm $dir/flake.nix $dir/flake.lock $dir/adv-br.nix"
@@ -51,6 +69,6 @@ fi
 
 echo
 echo "Pronto! Reinicie o computador."
-echo "Os programas em Flatpak (navegadores, Tessera, PJeOffice Pro) são instalados"
+echo "Os programas em Flatpak (Tessera, PJeOffice Pro e outros) são instalados"
 echo "em segundo plano, assim que houver internet; podem levar alguns minutos."
 echo "Suas escolhas ficam em $dir/adv-br.nix."

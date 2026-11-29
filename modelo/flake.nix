@@ -12,13 +12,23 @@
 
   outputs =
     { nixpkgs, nixos-adv-br, ... }:
-    {
-      nixosConfigurations."@HOST@" = nixpkgs.lib.nixosSystem {
+    let
+      sistema = nixpkgs.lib.nixosSystem {
         modules = [
           ./configuration.nix
           nixos-adv-br.nixosModules.default
           ./adv-br.nix
         ];
+      };
+    in
+    {
+      # "adv-br" é o nome fixo, usado pela atualização automática; o outro é o
+      # nome do computador na instalação, que o nixos-rebuild usa sem #nome.
+      nixosConfigurations = {
+        adv-br = sistema;
+      }
+      // {
+        "@HOST@" = sistema;
       };
     };
 }
