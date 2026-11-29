@@ -12,6 +12,7 @@ in
     ./certificado.nix
     ./navegadores.nix
     ./programas.nix
+    ./idioma.nix
   ];
 
   options.adv-br = {
