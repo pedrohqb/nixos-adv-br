@@ -13,6 +13,7 @@ in
     ./navegadores.nix
     ./programas.nix
     ./idioma.nix
+    ./papel-de-parede.nix
     ./extras
   ];
 

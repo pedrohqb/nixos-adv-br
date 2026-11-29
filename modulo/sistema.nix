@@ -213,6 +213,29 @@ in
     services.spice-vdagentd.enable = lib.mkDefault true;
     systemd.services.spice-vdagentd.unitConfig.ConditionPathExists = "/dev/virtio-ports/com.redhat.spice.0";
     services.spice-webdavd.enable = lib.mkDefault true;
+    # O agente do SPICE na sessão (que ajusta a tela ao tamanho da janela e
+    # leva a área de transferência) vem com uma entrada de início automático
+    # que o GNOME atual ignora. Ele sobe aqui como serviço da sessão, só na VM.
+    systemd.user.services.spice-vdagent = lib.mkIf config.services.spice-vdagentd.enable {
+      description = "Agente do SPICE na sessão";
+      wantedBy = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      unitConfig.ConditionPathExists = "/dev/virtio-ports/com.redhat.spice.0";
+      serviceConfig = {
+        ExecStart = "${pkgs.spice-vdagent}/bin/spice-vdagent -x";
+        Restart = "on-failure";
+        RestartSec = 5;
+      };
+    };
+    environment.etc."xdg/autostart/spice-vdagent.desktop" = lib.mkIf config.services.spice-vdagentd.enable {
+      text = ''
+        [Desktop Entry]
+        Type=Application
+        Name=Spice vdagent
+        Hidden=true
+      '';
+    };
     fonts.fontDir.enable = true;
   };
 }

@@ -82,16 +82,6 @@ in
     services.desktopManager.gnome.enable = lib.mkDefault true;
     services.gnome.core-apps.enable = lib.mkDefault true;
 
-    # Aplicativos padrão do GNOME que saem:
-    environment.gnome.excludePackages = with pkgs; [
-      # o Console, trocado pelo Ptyxis, que abre direto nos contêineres do
-      # Distrobox e do Podman;
-      gnome-console
-      # o GNOME Web, que não funciona com os tokens nem com os assinadores;
-      epiphany
-      # o Monitor do Sistema, que repete o Mission Center.
-      gnome-system-monitor
-    ];
 
     # Boot gráfico com Plymouth; com o disco criptografado, a senha também é
     # pedida nele.
@@ -110,45 +100,38 @@ in
 
     # Extensões instaladas e já ligadas, como padrão do sistema: cada usuário
     # pode desligar no aplicativo Extensões.
-    # A doca e as extensões vêm do banco do sistema acima, mas uma doca que a
-    # conta já tinha salva (de antes do nixos-adv-br) vale mais que ele: no
-    # primeiro login depois da instalação, a doca salva é apagada, uma vez só.
-    # Depois disso, o que o usuário mudar na doca fica.
+    # A doca e as pastas da tela de aplicativos vêm do banco do sistema acima,
+    # mas o que a conta já tinha salvo (de antes do nixos-adv-br) vale mais que
+    # ele: no primeiro login depois da instalação, isso é apagado, uma vez só.
+    # Depois disso, o que o usuário mudar fica.
     systemd.user.services.adv-br-doca = {
-      description = "Aplica a doca do nixos-adv-br uma vez";
+      description = "Aplica a doca e a tela de aplicativos do nixos-adv-br uma vez";
       wantedBy = [ "graphical-session.target" ];
       after = [ "graphical-session.target" ];
       unitConfig = {
         ConditionUser = "!@system";
-        ConditionPathExists = "!%h/.local/state/adv-br/doca";
+        ConditionPathExists = "!%h/.local/state/adv-br/doca-2";
       };
       serviceConfig.Type = "oneshot";
       script = ''
         ${pkgs.dconf}/bin/dconf reset /org/gnome/shell/favorite-apps
+        ${pkgs.dconf}/bin/dconf reset -f /org/gnome/desktop/app-folders/
+        ${pkgs.dconf}/bin/dconf reset /org/gnome/shell/app-picker-layout
         mkdir -p "$HOME/.local/state/adv-br"
-        touch "$HOME/.local/state/adv-br/doca"
+        touch "$HOME/.local/state/adv-br/doca-2"
       '';
     };
 
     environment.systemPackages = extensoes ++ [
       pkgs.ptyxis
-      # O aplicativo Extensões vem dentro do próprio GNOME Shell: fica fora do
-      # menu, porque o Extension Manager faz o mesmo e mais.
-      (lib.hiPrio (
-        pkgs.writeTextDir "share/applications/org.gnome.Extensions.desktop" ''
-          [Desktop Entry]
-          Type=Application
-          Name=Extensions
-          Exec=gnome-extensions-app
-          NoDisplay=true
-        ''
-      ))
     ];
     # Regras do gnome-settings-daemon, recomendadas para os ícones na barra.
     services.udev.packages = [ pkgs.gnome-settings-daemon ];
     programs.dconf.profiles.user.databases = [
       {
-        settings."org/gnome/shell" = {
+        # Todos os aplicativos soltos na tela de aplicativos, sem pastas.
+      settings."org/gnome/desktop/app-folders".folder-children = lib.gvariant.mkEmptyArray lib.gvariant.type.string;
+      settings."org/gnome/shell" = {
           # Com `extras.celular`, também o GSConnect.
           enabled-extensions =
             map (e: e.extensionUuid) extensoes
