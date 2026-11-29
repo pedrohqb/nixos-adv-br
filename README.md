@@ -45,7 +45,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
   - **terminal** (ligada), com as ferramentas de uso diário: btop, fastfetch, duf, micro, tree, pv, rsync, wget, unzip, unrar, lsusb, lspci e dig, mais `locate`, `nh` (`nh os switch` aplica o sistema com saída legível), `nvd` (mostra o que mudou entre duas versões) e pastas de rede NFS. Para um comando de diagnóstico que não vem instalado, `nix shell nixpkgs#hdparm` (por exemplo) o traz na hora;
   - **jogos:** Steam (com gamescope e GameMode), Heroic, Lutris, MangoHud, GOverlay e ProtonPlus; SuperTuxKart, Extreme Tux Racer, Kolf, 0 A.D., Augustus, OpenRCT2, SuperTux, Mari0 e Xonotic.
 
-Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: o Tessera, com os drivers dos tokens e os programas dos assinadores web, o PJeOffice Pro (que abre sozinho com o GNOME, como o PJe exige), o PJe-Calc, o Flatseal (permissões dos Flatpaks) e, com `extras.ia`, o Claude e o ChatGPT.
+Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: o Tessera, com os drivers dos tokens e os programas dos assinadores web, o PJeOffice Pro, o PJe-Calc, o Flatseal (permissões dos Flatpaks) e, com `extras.ia`, o Claude, o ChatGPT e o Antigravity.
 
 ## Instalação
 

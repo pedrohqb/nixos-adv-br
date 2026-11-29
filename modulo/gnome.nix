@@ -110,6 +110,26 @@ in
 
     # Extensões instaladas e já ligadas, como padrão do sistema: cada usuário
     # pode desligar no aplicativo Extensões.
+    # A doca e as extensões vêm do banco do sistema acima, mas uma doca que a
+    # conta já tinha salva (de antes do nixos-adv-br) vale mais que ele: no
+    # primeiro login depois da instalação, a doca salva é apagada, uma vez só.
+    # Depois disso, o que o usuário mudar na doca fica.
+    systemd.user.services.adv-br-doca = {
+      description = "Aplica a doca do nixos-adv-br uma vez";
+      wantedBy = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      unitConfig = {
+        ConditionUser = "!@system";
+        ConditionPathExists = "!%h/.local/state/adv-br/doca";
+      };
+      serviceConfig.Type = "oneshot";
+      script = ''
+        ${pkgs.dconf}/bin/dconf reset /org/gnome/shell/favorite-apps
+        mkdir -p "$HOME/.local/state/adv-br"
+        touch "$HOME/.local/state/adv-br/doca"
+      '';
+    };
+
     environment.systemPackages = extensoes ++ [
       pkgs.ptyxis
       # O aplicativo Extensões vem dentro do próprio GNOME Shell: fica fora do

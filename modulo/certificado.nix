@@ -90,17 +90,5 @@ in
         ++ [ "com.github.tchx84.Flatseal" ]
       );
     };
-
-    # O PJeOffice Pro precisa estar aberto para o PJe assinar: abre com o
-    # GNOME, na barra, assim que estiver instalado.
-    environment.etc."xdg/autostart/br.jus.cnj.PJeOfficePro.desktop".text = ''
-      [Desktop Entry]
-      Type=Application
-      Name=PJeOffice Pro
-      Exec=sh -c "flatpak info br.jus.cnj.PJeOfficePro >/dev/null 2>&1 && exec flatpak run br.jus.cnj.PJeOfficePro"
-      Icon=br.jus.cnj.PJeOfficePro
-      X-GNOME-Autostart-Delay=10
-      NoDisplay=true
-    '';
   };
 }
