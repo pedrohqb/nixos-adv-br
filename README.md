@@ -10,7 +10,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **Boot gráfico** com Plymouth, que também pede a senha do disco criptografado.
 - **Extensões do GNOME** já ligadas: Dash to Dock (dock fixa), Blur my Shell (desfoque no painel e na visão geral), AppIndicator (ícones de Teams, Telegram, KeePassXC e outros na barra de cima, para continuarem rodando com a janela fechada), Alphabetical App Grid (aplicativos em ordem alfabética) e Weather O'Clock (o tempo ao lado do relógio; escolha a cidade no aplicativo Clima). Cada uma pode ser desligada no aplicativo Extensões.
 - **Doca** já arrumada: Firefox, Evolution, WhatsApp (ZapZap), Spotify, KeePassXC, Claude, ChatGPT, Antigravity, Arquivos e Terminal (o que não estiver instalado não aparece). **Programas padrão** por tipo de arquivo (PDF no Papers, `.docx` no Writer, links no navegador), botões de minimizar e maximizar nas janelas e **Encerrar sessão** sempre no menu de desligar.
-- **Terminal Ptyxis**, como no Bluefin e no Fedora, no lugar do Console: abre direto nos contêineres do Distrobox e do Podman.
+- **Terminal Ptyxis**, no lugar do Console: abre direto nos contêineres do Distrobox e do Podman.
 - **Certificado digital**
   - [Tessera](https://github.com/pedrohqb/tessera), o hub de tokens e cartões, com os drivers SafeNet, SafeSign, SerproID e ePass2003. O OpenSC, que atende muitos outros tokens e cartões, já vem embutido.
   - Os assinadores web **Web PKI**, **Softplan WebSigner** e **Certisign WebSigner**, usados no e-SAJ e em outros sistemas, já ligados aos navegadores. Os programas vêm das extensões do Tessera no FlatPark, que acompanham as versões dos fornecedores.
@@ -21,16 +21,16 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **PDF**: PDF Arranger e PDFsam, para juntar, separar e reordenar páginas; OCRmyPDF, que torna pesquisável o PDF escaneado (português e inglês); e pdfgrep, para busca.
 - **E-mail e comunicação**: Evolution com Exchange e Microsoft 365, Microsoft Teams, Zoom, WhatsApp (ZapZap) e Telegram.
 - **KeePassXC**, para senhas, o **OneDrive** (com o OneDriveGUI, que configura e acompanha a sincronização pela tela), o **Backups** do GNOME (cópia de segurança dos arquivos), o Gerenciador de arquivos compactados (zip, rar, 7z) e o Discos.
+- **Sistema e manutenção**: Extension Manager (extensões do GNOME), Mission Center (monitor do sistema), Warehouse (Flatpaks), Gear Lever (AppImages) e pavucontrol (som por aplicativo); no terminal, GraphicsMagick, rdfind, ripgrep e sysbench.
 - **Impressora e scanner**, inclusive os de rede e os que funcionam sem driver, com os drivers HP, Epson (inclusive EcoTank), Brother a laser, Gutenprint e Foomatic.
 - **Impressora virtual "PDF"**, que salva na pasta PDF da pasta pessoal: serve para qualquer programa, inclusive os em Java.
-- **Firewall firewalld**, como no Fedora e no Bluefin: fechado para entrada, com o programa Firewall para ajustes.
+- **Firewall firewalld**: fechado para entrada, com o programa Firewall para ajustes.
 - **VPN** OpenVPN, L2TP/IPsec, Cisco AnyConnect (OpenConnect) e WireGuard, configuradas em Configurações > Rede.
-- **Fontes** Noto (com emoji), DejaVu, Open Sans e equivalentes do Book Antiqua, Palatino, Bookman e Century Gothic, além das do Word. **Bluetooth**, **atualização de firmware** (BIOS, SSD e outros) e memória comprimida (zram), como no Fedora.
+- **Fontes** Noto (com emoji), DejaVu, Open Sans e equivalentes do Book Antiqua, Palatino, Bookman e Century Gothic, além das do Word. **Bluetooth**, **atualização de firmware** (BIOS, SSD e outros) e memória comprimida (zram).
 - **Atualização automática** semanal do sistema e dos programas. A nova versão entra no boot seguinte e não interrompe o trabalho. Se uma atualização falhar, aparece um aviso na tela, e o sistema continua o mesmo. Se algo der errado depois, basta escolher a versão anterior no menu de boot.
 - **Pronto para máquina virtual**: as ferramentas de convidado do GNOME Boxes e do virt-manager (QEMU), do VirtualBox, do VMware e do Hyper-V já vêm ligadas, para a tela acompanhar o tamanho da janela, copiar e colar entre a VM e o computador e usar pastas compartilhadas. No QEMU, use o vídeo **Virtio** (o padrão do GNOME Boxes).
-- **Extras**, por categoria, como no [`gnome.Brewfile`](https://github.com/pedrohqb/brewfile) (cada uma se liga ou desliga no `adv-br.nix`; veja [Opções](#opções)):
+- **Extras**, por categoria, escolhidos numa lista durante a instalação (e depois no `adv-br.nix`; veja [Opções](#opções)):
   - **inteligência artificial** (ligada): Claude, ChatGPT, Antigravity (a central de agentes do Google), Claude Code, Codex e o Antigravity CLI (`agy`, instalado pelo instalador da Google na primeira sessão e atualizado pelo próprio `agy update`);
-  - **sistema e manutenção** (ligada): Extension Manager, Mission Center, Warehouse, Gear Lever, pavucontrol, GraphicsMagick, rdfind, ripgrep e sysbench;
   - **áudio e vídeo:** Audacity, Kdenlive e OBS Studio;
   - **comunicação:** Discord;
   - **desenvolvimento:** Git, GitHub CLI, Node.js e Meld;
@@ -40,9 +40,10 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
   - **internet:** qBittorrent e yt-dlp;
   - **música e rádio:** Spotify e Shortwave;
   - **virtualização e contêineres:** virt-manager (com o TPM do Windows 11 e o token passando para dentro da VM pelo USB), Bottles, DistroShelf e Distrobox (com Podman) e Waydroid, para apps de Android (rode `sudo waydroid init` uma vez);
-  - **celular:** GSConnect, que integra o celular Android ao GNOME (notificações, arquivos, área de transferência);
-  - **terminal**, como no CachyOS, só os de uso diário: btop, fastfetch, duf, micro, tree, pv, rsync, wget, unzip, unrar, lsusb, lspci e dig, mais `locate`, `nh` (`nh os switch` aplica o sistema com saída legível), `nvd` (mostra o que mudou entre duas versões) e pastas de rede NFS. Para um comando de diagnóstico que não vem instalado, `nix shell nixpkgs#hdparm` (por exemplo) o traz na hora;
-  - **jogos**, como no [`jogos.Brewfile`](https://github.com/pedrohqb/brewfile) e no CachyOS: Steam (com gamescope e GameMode), Heroic, Lutris, MangoHud, GOverlay e ProtonPlus; SuperTuxKart, Extreme Tux Racer, Kolf, 0 A.D., Augustus, OpenRCT2, SuperTux, Mari0 e Xonotic.
+  - **celular:** GSConnect, que integra o celular ao GNOME (notificações, arquivos, área de transferência), com o app KDE Connect no Android ou no iPhone;
+  - **PJe-Calc**, da Justiça do Trabalho;
+  - **terminal** (ligada), com as ferramentas de uso diário: btop, fastfetch, duf, micro, tree, pv, rsync, wget, unzip, unrar, lsusb, lspci e dig, mais `locate`, `nh` (`nh os switch` aplica o sistema com saída legível), `nvd` (mostra o que mudou entre duas versões) e pastas de rede NFS. Para um comando de diagnóstico que não vem instalado, `nix shell nixpkgs#hdparm` (por exemplo) o traz na hora;
+  - **jogos:** Steam (com gamescope e GameMode), Heroic, Lutris, MangoHud, GOverlay e ProtonPlus; SuperTuxKart, Extreme Tux Racer, Kolf, 0 A.D., Augustus, OpenRCT2, SuperTux, Mari0 e Xonotic.
 
 Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: o Tessera, com os drivers dos tokens e os programas dos assinadores web, o PJeOffice Pro (que abre sozinho com o GNOME, como o PJe exige), o PJe-Calc, o Flatseal (permissões dos Flatpaks) e, com `extras.ia`, o Claude e o ChatGPT.
 
@@ -66,7 +67,7 @@ Conecte-se à internet, abra o **Console** (o terminal do GNOME) e rode:
 sudo nix --extra-experimental-features "nix-command flakes" run --refresh github:pedrohqb/nixos-adv-br/estavel
 ```
 
-Ele pede a sua senha e leva um bom tempo na primeira vez, porque baixa os programas. Quando terminar, reinicie.
+Ele pede a sua senha e mostra uma lista dos programas extras (inteligência artificial, jogos, máquinas virtuais etc.): marque com a barra de espaço os que quiser e confirme com Enter. Depois, leva um bom tempo na primeira vez, porque baixa os programas. Quando terminar, reinicie.
 
 Os programas em Flatpak (Tessera e PJeOffice Pro, entre outros) são instalados em segundo plano depois do boot, assim que houver internet. Pode levar alguns minutos até aparecerem no menu.
 
@@ -100,8 +101,7 @@ sudo nixos-rebuild switch --flake /etc/nixos#adv-br
 | `tokens` | drivers do seu token: `"safenet"`, `"safesign"`, `"serproid"`, `"epass2003"` e `"remoteid"` (certificado em nuvem da Certisign, experimental) | todos, menos o RemoteID |
 | `navegadores` | nativos: `"firefox"`, `"chromium"`, `"chrome"`, `"brave"`, `"edge"` | Firefox, Chromium e Brave |
 | `assinadoresWeb` | `"webpki"` (Lacuna Web PKI), `"softplan"` (Softplan WebSigner, do e-SAJ), `"certisign"` (Certisign WebSigner) | os três |
-| `pjecalc` | PJe-Calc, da Justiça do Trabalho | não |
-| `extras` | programas além da instalação básica, por categoria: `ia`, `sistema`, `audioVideo`, `comunicacao`, `desenvolvimento`, `estudo`, `gravacao`, `imagens`, `internet`, `musica`, `virtualizacao`, `celular`, `terminal` e `jogos` (veja acima); `extras = true;` liga todas | só `ia` e `sistema` |
+| `extras` | programas além da instalação básica, por categoria: `ia`, `terminal`, `pjecalc`, `audioVideo`, `comunicacao`, `desenvolvimento`, `estudo`, `gravacao`, `imagens`, `internet`, `musica`, `virtualizacao`, `celular` e `jogos` (veja acima); `extras = true;` liga todas | `ia` e `terminal` |
 | `atualizacaoAutomatica` | atualização semanal do sistema | sim |
 | `usuarios` | quem tem acesso ao scanner, à impressora e às máquinas virtuais | o seu usuário |
 
@@ -109,7 +109,7 @@ Por exemplo, para deixar só o driver do seu token SafeNet e acrescentar o PJe-C
 
 ```nix
 tokens = [ "safenet" ];
-pjecalc = true;
+extras.pjecalc = true;
 ```
 
 Ou, para ligar os jogos e as máquinas virtuais:
@@ -117,6 +117,15 @@ Ou, para ligar os jogos e as máquinas virtuais:
 ```nix
 extras.jogos = true;
 extras.virtualizacao = true;
+```
+
+### Programas adicionais
+
+No fim do `adv-br.nix` há duas listas prontas para outros programas: `environment.systemPackages`, para os nativos (procure o nome em <https://search.nixos.org/packages>), e `services.flatpak.packages`, para os do Flathub (pelo nome que aparece no fim do endereço da página do programa em <https://flathub.org>). Por exemplo:
+
+```nix
+environment.systemPackages = with pkgs; [ vlc inkscape ];
+services.flatpak.packages = [ "org.videolan.VLC" ];
 ```
 
 Outros programas vão no `/etc/nixos/configuration.nix`, em `environment.systemPackages`. Os nomes estão em <https://search.nixos.org/packages>.
@@ -169,10 +178,11 @@ As opções estão em [`modulo/default.nix`](modulo/default.nix), e o que cada p
 
 O trabalho é feito no ramo `main`. A cada mudança, o GitHub Actions avalia o projeto como num NixOS recém-instalado, em várias combinações de opções ([`testes/avaliar.sh`](testes/avaliar.sh)); se tudo der certo, o ramo `estavel` avança. É o `estavel` que os computadores usam na instalação e na atualização semanal.
 
+A [história do projeto](docs/historia.md) conta de onde vieram as escolhas.
+
 ## Projetos relacionados
 
 - [Tessera](https://github.com/pedrohqb/tessera): hub de tokens e cartões para Flatpak.
-- [distrobox-adv-br](https://github.com/pedrohqb/distrobox-adv-br): ambiente em contêiner para programas jurídicos brasileiros, em qualquer distribuição.
 - [FlatPark](https://flatpark.org/): onde estão o Tessera, o PJeOffice Pro e o PJe-Calc em Flatpak.
 
 ## Licença

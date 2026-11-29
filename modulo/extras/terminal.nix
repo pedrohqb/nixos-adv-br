@@ -1,7 +1,5 @@
-# Terminal: os equivalentes do CachyOS (https://github.com/pedrohqb/package-
-# list),
-# só os de uso diário. Os de diagnóstico (hdparm, dmidecode, smartctl,
-# vainfo...) ficam para quando precisar: `nix shell nixpkgs#hdparm`.
+# Terminal: ferramentas de uso diário. As de diagnóstico (hdparm, dmidecode,
+# smartctl, vainfo...) ficam para quando precisar: `nix shell nixpkgs#hdparm`.
 {
   config,
   lib,

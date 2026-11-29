@@ -82,8 +82,8 @@ in
     services.desktopManager.gnome.enable = lib.mkDefault true;
     services.gnome.core-apps.enable = lib.mkDefault true;
 
-    # Terminal: o Ptyxis, como no Bluefin e no Fedora, no lugar do Console;
-    # ele abre direto nos contêineres do Distrobox e do Podman.
+    # Terminal: o Ptyxis, no lugar do Console; ele abre direto nos contêineres
+    # do Distrobox e do Podman.
     environment.gnome.excludePackages = [ pkgs.gnome-console ];
 
     # Boot gráfico com Plymouth; com o disco criptografado, a senha também é
@@ -118,7 +118,7 @@ in
           # GNOME com mais de um usuário (com um só, o GNOME o esconde).
           always-show-log-out = true;
         };
-        # Botões de minimizar, maximizar e fechar, como no Bluefin e no Windows.
+        # Botões de minimizar, maximizar e fechar, como no Windows.
         settings."org/gnome/desktop/wm/preferences".button-layout = "appmenu:minimize,maximize,close";
       }
     ];

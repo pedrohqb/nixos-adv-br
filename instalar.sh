@@ -41,6 +41,43 @@ sed "s/@HOST@/$host/" "$ADV_BR_MODELO/flake.nix" > "$dir/flake.nix"
 sed "s/@USUARIO@/$usuario/" "$ADV_BR_MODELO/adv-br.nix" > "$dir/adv-br.nix"
 chmod 644 "$dir/flake.nix" "$dir/adv-br.nix"
 
+# Escolha dos extras, numa lista para marcar (com espaço) e confirmar (com
+# Enter). Sem terminal (ou com Esc), ficam os padrões do adv-br.nix.
+declare -A rotulos=(
+  [ia]="Inteligência artificial"
+  [terminal]="Terminal"
+  [pjecalc]="PJe-Calc"
+  [audioVideo]="Áudio e vídeo"
+  [comunicacao]="Comunicação"
+  [desenvolvimento]="Desenvolvimento"
+  [estudo]="Estudo e leitura"
+  [gravacao]="Gravação de mídias"
+  [imagens]="Imagens e fotografia"
+  [internet]="Internet"
+  [musica]="Música e rádio"
+  [virtualizacao]="Virtualização"
+  [celular]="Celular"
+  [jogos]="Jogos"
+)
+if [ -t 0 ] && [ -t 1 ]; then
+  nomes=()
+  itens=()
+  while IFS='|' read -r nome valor descricao; do
+    [ -n "${rotulos[$nome]:-}" ] || continue
+    nomes+=("$nome")
+    if [ "$valor" = true ]; then estado=ON; else estado=OFF; fi
+    itens+=("${rotulos[$nome]}" "$descricao" "$estado")
+  done < <(sed -nE 's/^      ([A-Za-z]+) = (true|false); # (.*)$/\1|\2|\3/p' "$dir/adv-br.nix")
+  if escolhidos=$(whiptail --title "nixos-adv-br: programas extras" --separate-output \
+    --checklist "Além da instalação básica, quais programas instalar?\nEspaço marca ou desmarca; Enter confirma. Dá para mudar depois no $dir/adv-br.nix." \
+    24 110 14 "${itens[@]}" 3>&1 1>&2 2>&3); then
+    for nome in "${nomes[@]}"; do
+      if grep -qxF "${rotulos[$nome]}" <<<"$escolhidos"; then valor=true; else valor=false; fi
+      sed -i -E "s/^(      $nome = )(true|false);/\1$valor;/" "$dir/adv-br.nix"
+    done
+  fi
+fi
+
 # No VMware, as ferramentas de convidado (tela, área de transferência, pastas).
 # Nas VMs do QEMU (GNOME Boxes, virt-manager) o nixos-adv-br já cuida disso;
 # no VirtualBox e no Hyper-V, o instalador do NixOS.

@@ -1,6 +1,6 @@
 # nixos-adv-br: estação de trabalho NixOS para advogados.
 # Aqui ficam as opções; o que cada parte instala está nos outros arquivos.
-{ lib, ... }:
+{ config, lib, ... }:
 
 let
   inherit (lib) mkOption mkEnableOption types;
@@ -79,12 +79,23 @@ in
       description = "Assinadores web nativos: Lacuna Web PKI, Softplan WebSigner (e-SAJ) e Certisign WebSigner.";
     };
 
-    pjecalc = mkEnableOption "o PJe-Calc, da Justiça do Trabalho";
+    # Antiga; hoje é `extras.pjecalc`.
+    pjecalc = mkOption {
+      type = types.nullOr types.bool;
+      default = null;
+      visible = false;
+    };
 
     atualizacaoAutomatica = mkOption {
       type = types.bool;
       default = true;
       description = "Atualiza o sistema uma vez por semana; a nova versão entra no próximo boot.";
     };
+  };
+
+  # A antiga opção `pjecalc` continua valendo, com um aviso.
+  config = lib.mkIf (config.adv-br.pjecalc != null) {
+    adv-br.extras.pjecalc = lib.mkOverride 90 config.adv-br.pjecalc;
+    warnings = [ "adv-br.pjecalc mudou para adv-br.extras.pjecalc; troque no /etc/nixos/adv-br.nix." ];
   };
 }

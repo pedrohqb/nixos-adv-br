@@ -2,6 +2,7 @@
 #   sudo nixos-rebuild switch --flake /etc/nixos#adv-br
 # Todas as opções estão explicadas no README:
 #   https://github.com/pedrohqb/nixos-adv-br#opções
+{ pkgs, ... }:
 {
   adv-br = {
     enable = true;
@@ -14,6 +15,7 @@
     #   "safesign"  SafeSign (GD Burti, StarSign e outros)
     #   "serproid"  SerproID
     #   "epass2003" ePass2003 formatado pelo programa da Feitian
+    #   "remoteid"  RemoteID, certificado em nuvem da Certisign (experimental)
     # (o OpenSC, que atende muitos cartões e tokens, já vem no Tessera)
     tokens = [
       "safenet"
@@ -29,23 +31,21 @@
       "brave"
     ];
 
-    # Assinadores web (nativos), para o e-SAJ e outros sistemas. Tire os que
-    # não usar: "webpki" (Lacuna Web PKI), "softplan" (Softplan WebSigner, do
-    # e-SAJ) e "certisign" (Certisign WebSigner).
+    # Assinadores web, para o e-SAJ e outros sistemas. Tire os que não usar:
+    # "webpki" (Lacuna Web PKI), "softplan" (Softplan WebSigner, do e-SAJ) e
+    # "certisign" (Certisign WebSigner).
     assinadoresWeb = [
       "webpki"
       "softplan"
       "certisign"
     ];
 
-    # PJe-Calc, da Justiça do Trabalho.
-    pjecalc = false;
-
     # Programas além da instalação básica, por categoria (true liga, false
-    # desliga). `extras = true;` liga todas de uma vez.
+    # desliga).
     extras = {
       ia = true; # Claude, ChatGPT, Antigravity, Claude Code, Codex e agy
-      sistema = true; # Extension Manager, Mission Center, Warehouse, Gear Lever e utilitários
+      terminal = true; # btop, fastfetch, micro, tree, rsync e outros, locate, nh e nvd
+      pjecalc = false; # PJe-Calc, da Justiça do Trabalho
       audioVideo = false; # Audacity, Kdenlive e OBS Studio
       comunicacao = false; # Discord
       desenvolvimento = false; # Git, GitHub CLI, Node.js e Meld
@@ -55,9 +55,20 @@
       internet = false; # qBittorrent e yt-dlp
       musica = false; # Spotify e Shortwave
       virtualizacao = false; # virt-manager, Bottles, DistroShelf, Podman e Waydroid
-      celular = false; # GSConnect: o celular Android integrado ao GNOME
-      terminal = false; # btop, fastfetch, micro, tree, rsync e outros, locate, nh e nvd
-      jogos = false; # Steam, Heroic, Lutris e jogos livres (SuperTuxKart, 0 A.D. etc.)
+      celular = false; # GSConnect: o celular (Android ou iPhone, com o app KDE Connect)
+      jogos = false; # Steam, Heroic, Lutris e jogos livres (SuperTuxKart, 0 A.D. e outros)
     };
   };
+
+  # Programas adicionais, nativos. Procure o nome em
+  # https://search.nixos.org/packages e acrescente na lista, por exemplo:
+  #   environment.systemPackages = with pkgs; [ vlc inkscape ];
+  environment.systemPackages = with pkgs; [
+  ];
+
+  # Programas adicionais em Flatpak, do Flathub (https://flathub.org), pelo
+  # nome que aparece no fim do endereço da página do programa, por exemplo:
+  #   services.flatpak.packages = [ "org.videolan.VLC" ];
+  services.flatpak.packages = [
+  ];
 }

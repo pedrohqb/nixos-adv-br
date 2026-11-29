@@ -1,5 +1,5 @@
 # Certificado digital: leitor de cartão, Tessera (o hub de tokens, com os
-# drivers e os programas dos assinadores web), PJeOffice Pro e PJe-Calc. Os
+# drivers e os programas dos assinadores web) e PJeOffice Pro. Os
 # navegadores são nativos (navegadores.nix); o Tessera os atende pela aba de
 # apps nativos.
 {
@@ -79,15 +79,14 @@ in
         onCalendar = "weekly";
       };
       # Instalados um por um, nesta ordem, e uma falha interrompe os seguintes:
-      # primeiro o Tessera, os drivers e os assinadores, depois os programas
-      # da Justiça; os
+      # primeiro o Tessera, os drivers e os assinadores, depois o PJeOffice e
+      # o PJe-Calc; os
       # demais (Claude, ChatGPT) vêm por último (programas.nix).
       packages = lib.mkBefore (
         [ (flatpark "io.github.pedrohqb.Tessera") ]
         ++ map (t: flatpark "io.github.pedrohqb.Tessera.Driver.${drivers.${t}}") cfg.tokens
         ++ map (a: flatpark "io.github.pedrohqb.Tessera.Signer.${assinadores.${a}}") cfg.assinadoresWeb
         ++ [ (flatpark "br.jus.cnj.PJeOfficePro") ]
-        ++ lib.optional cfg.pjecalc (flatpark "br.jus.trt8.PJeCalc")
         ++ [ "com.github.tchx84.Flatseal" ]
       );
     };

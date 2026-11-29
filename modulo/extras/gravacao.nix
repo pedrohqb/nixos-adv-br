@@ -1,5 +1,4 @@
-# Gravação de Mídias: discos e pendrives (o Impression substitui o Ventoy e o
-# ISO Image Writer do CachyOS).
+# Gravação de Mídias: discos (Brasero) e imagens ISO em pendrive (Impression).
 {
   config,
   lib,

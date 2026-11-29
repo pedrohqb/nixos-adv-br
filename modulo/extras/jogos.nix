@@ -1,8 +1,6 @@
-# Jogos: as lojas e os jogos do jogos.Brewfile
-# (https://github.com/pedrohqb/brewfile),
-# os que estão no CachyOS e faltam lá (Mari0) e as ferramentas do
-# cachyos-gaming-applications (Lutris, MangoHud, GOverlay, ProtonPlus,
-# gamescope e GameMode). Tudo nativo.
+# Jogos: lojas e launchers (Steam, Heroic, Lutris), ferramentas de desempenho
+# (MangoHud, GOverlay, ProtonPlus, gamescope, GameMode) e jogos livres. Tudo
+# nativo.
 {
   config,
   lib,

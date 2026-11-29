@@ -1,6 +1,5 @@
-# Programas além da instalação básica, por categoria, como no gnome.Brewfile
-# (https://github.com/pedrohqb/brewfile), mais Celular, Terminal e Jogos (do
-# jogos.Brewfile e do CachyOS). Cada categoria fica num arquivo desta pasta.
+# Programas além da instalação básica, por categoria. Cada categoria fica num
+# arquivo desta pasta.
 { lib, ... }:
 
 let
@@ -10,10 +9,6 @@ let
   categorias = {
     ia = {
       descricao = "Inteligência Artificial: Claude, ChatGPT, Antigravity, Claude Code, Codex e Antigravity CLI (agy)";
-      padrao = true;
-    };
-    sistema = {
-      descricao = "Sistema e Manutenção: Extension Manager, Mission Center, Warehouse, Gear Lever, pavucontrol, GraphicsMagick, rdfind, ripgrep e sysbench";
       padrao = true;
     };
     audioVideo = {
@@ -53,15 +48,19 @@ let
       padrao = false;
     };
     celular = {
-      descricao = "Celular: GSConnect, que integra o celular Android ao GNOME (abre portas no firewall)";
+      descricao = "Celular: GSConnect, que integra o celular ao GNOME, com o app KDE Connect no Android ou no iPhone (abre portas no firewall)";
       padrao = false;
     };
     terminal = {
-      descricao = "Terminal, como no CachyOS: btop, fastfetch, duf, micro, tree, rsync, wget e outros, locate, nh e nvd";
-      padrao = false;
+      descricao = "Terminal: btop, fastfetch, duf, micro, tree, rsync, wget e outros, locate, nh e nvd";
+      padrao = true;
     };
     jogos = {
-      descricao = "Jogos: Steam, Heroic, Lutris, MangoHud e os jogos do jogos.Brewfile e do CachyOS";
+      descricao = "Jogos: Steam, Heroic, Lutris, MangoHud e jogos livres (SuperTuxKart, 0 A.D. e outros)";
+      padrao = false;
+    };
+    pjecalc = {
+      descricao = "PJe-Calc, da Justiça do Trabalho";
       padrao = false;
     };
   };
@@ -69,7 +68,6 @@ in
 {
   imports = [
     ./ia.nix
-    ./sistema.nix
     ./audio-video.nix
     ./comunicacao.nix
     ./desenvolvimento.nix
@@ -82,12 +80,14 @@ in
     ./celular.nix
     ./terminal.nix
     ./jogos.nix
+    ./pjecalc.nix
   ];
 
   # `extras = true;` (ou false) liga (ou desliga) todas as categorias de uma
-  # vez; `extras.jogos = true;` liga uma só.
+  # vez; `extras.jogos = true;` liga uma só. As duas formas podem se somar:
+  # `extras = true;` com `extras.jogos = false;` liga todas, menos os jogos.
   options.adv-br.extras = mkOption {
-    type = types.coercedTo types.bool (ligado: lib.mapAttrs (_: _: ligado) categorias) (
+    type = types.coercedTo types.bool (ligado: lib.mapAttrs (_: _: lib.mkDefault ligado) categorias) (
       types.submodule {
         options = lib.mapAttrs (
           _: c:

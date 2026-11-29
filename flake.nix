@@ -34,6 +34,7 @@
           pkgs.coreutils
           pkgs.gnused
           pkgs.gnugrep
+          pkgs.newt
         ];
         text = builtins.readFile ./instalar.sh;
         # O modelo vai junto, para o comando copiar para /etc/nixos.

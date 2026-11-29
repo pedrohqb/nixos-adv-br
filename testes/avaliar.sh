@@ -51,8 +51,15 @@ avaliar "nenhum extra, mínimo" '{ lib, ... }: {
 avaliar "outros navegadores, PJe-Calc" '{ lib, ... }: {
   adv-br.navegadores = lib.mkForce [ "firefox" "chrome" "edge" ];
   adv-br.tokens = lib.mkForce [ "remoteid" ];
-  adv-br.pjecalc = lib.mkForce true;
+  adv-br.extras.pjecalc = lib.mkForce true;
   adv-br.atualizacaoAutomatica = lib.mkForce false;
+}'
+avaliar "opção antiga pjecalc, extras = true" '{
+  imports = [
+    { adv-br.extras = true; }
+    { adv-br.extras.jogos = false; }
+  ];
+  adv-br.pjecalc = true;
 }'
 avaliar "o nome do computador" '{ }' # (o mesmo sistema, pelo outro nome)
 "${nix[@]}" eval --raw "${entradas[@]}" "$tmp/sistema#nixosConfigurations.nixos.config.system.build.toplevel.drvPath" >/dev/null

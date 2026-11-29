@@ -106,8 +106,8 @@ in
     # Impressora e scanner, inclusive os de rede e os que funcionam sem driver.
     services.printing = {
       enable = lib.mkDefault true;
-      # Drivers de impressora: os do CachyOS (Gutenprint, Brother a laser e o
-      # banco do Foomatic), mais HP e Epson (inclusive as EcoTank).
+      # Drivers de impressora: Gutenprint, Brother a laser, o banco do Foomatic,
+      # HP e Epson (inclusive as EcoTank).
       drivers = with pkgs; [
         gutenprint
         brlaser
@@ -130,7 +130,7 @@ in
       instances.PDF.settings.Out = "\${HOME}/PDF";
     };
 
-    # Firewall: o firewalld, como no Fedora e no Bluefin. Continua fechado para
+    # Firewall: o firewalld. Continua fechado para
     # entrada; as portas que o sistema precisa (GSConnect, por exemplo) são
     # abertas pela própria configuração, na zona padrão. O programa Firewall
     # (firewall-config) permite ajustes, mas mudar uma rede de zona fecha essas
@@ -171,8 +171,7 @@ in
     });
 
     # Arial, Times New Roman, Verdana etc., equivalentes do Calibri e do
-    # Cambria, e as fontes do CachyOS (Noto, com emoji e ideogramas, DejaVu e
-    # Open Sans).
+    # Cambria, Noto (com emoji e ideogramas), DejaVu e Open Sans.
     fonts.packages = with pkgs; [
       corefonts
       liberation_ttf
@@ -191,7 +190,7 @@ in
     hardware.bluetooth.enable = lib.mkDefault true;
     services.fwupd.enable = lib.mkDefault true;
 
-    # Memória comprimida (zram), como no Fedora e no Bluefin.
+    # Memória comprimida (zram).
     zramSwap.enable = lib.mkDefault true;
 
     # Vídeo acelerado nos processadores Intel (videochamadas gastam menos

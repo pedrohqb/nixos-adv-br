@@ -1,7 +1,7 @@
-# Programas do gnome.Brewfile (https://github.com/pedrohqb/brewfile): nativos do
-# nixpkgs sempre que existem; em Flatpak só o que não existe lá.
-# Aqui fica a instalação básica (escritório, PDF, e-mail, comunicação, senhas,
-# nuvem e cópia de segurança); os demais, por categoria, em extras/.
+# A instalação básica: escritório, PDF, e-mail, comunicação, senhas, nuvem,
+# cópia de segurança e manutenção do sistema. Programas nativos do nixpkgs
+# sempre que existem; em Flatpak só o que não existe lá. Os demais, por
+# categoria, em extras/.
 {
   config,
   lib,
@@ -53,6 +53,20 @@ in
 
         # Cópia de segurança dos arquivos (Backups do GNOME)
         deja-dup
+
+        # Sistema e manutenção: extensões do GNOME, monitor do sistema,
+        # Flatpaks e AppImages, e o controle de som por aplicativo
+        gnome-extension-manager
+        mission-center
+        warehouse
+        gearlever
+        pavucontrol
+        # Linha de comando: imagens em lote, arquivos duplicados, busca de
+        # texto em pastas e teste de desempenho
+        graphicsmagick
+        rdfind
+        ripgrep
+        sysbench
       ];
 
     # Evolution com suporte a Exchange e Microsoft 365 (EWS).
