@@ -93,7 +93,9 @@ in
 
         # Internet
         qbittorrent
-        yt-dlp
+        # Com o Node.js (que já está abaixo) no lugar do Deno, para os vídeos do
+        # YouTube: o Deno 2.9.8 do nixos-26.05 não compila e não está no cache.
+        (yt-dlp.override { jsRuntime = nodejs; })
 
         # Música e Rádio
         shortwave
