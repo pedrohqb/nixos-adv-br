@@ -33,7 +33,9 @@ sed "s/@USUARIO@/$usuario/" "$ADV_BR_MODELO/adv-br.nix" > "$dir/adv-br.nix"
 chmod 644 "$dir/flake.nix" "$dir/adv-br.nix"
 
 echo "==> Aplicando a configuração (pode levar um bom tempo na primeira vez)"
-if ! nixos-rebuild switch --flake "$dir#$host"; then
+# --refresh: busca a versão atual do nixos-adv-br no GitHub, não a guardada
+# em cache pelo Nix (que vale por uma hora).
+if ! nixos-rebuild switch --refresh --flake "$dir#$host"; then
   echo
   echo "A aplicação falhou. Nada mudou no sistema em uso."
   echo "Para desfazer e tentar de novo: sudo rm $dir/flake.nix $dir/flake.lock $dir/adv-br.nix"
