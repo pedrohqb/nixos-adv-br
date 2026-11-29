@@ -11,6 +11,8 @@
 let
   cfg = config.adv-br;
 
+  papeis = import ../pacotes/papeis-de-parede.nix { inherit pkgs lib; };
+
   extensoes = with pkgs.gnomeExtensions; [
     weather-oclock # Weather O'Clock: o tempo ao lado do relógio (cidade escolhida no app Clima)
     blur-my-shell # Blur my Shell: desfoque no painel e na visão geral
@@ -133,6 +135,8 @@ in
 
     environment.systemPackages = extensoes ++ [
       pkgs.ptyxis
+      # Os papéis de parede, para aparecerem em Configurações > Aparência
+      papeis
       # Capturas de tela com recorte, setas, destaques e fundo (Ctrl+Print)
       pkgs.gradia
     ];
@@ -143,6 +147,13 @@ in
         # Todos os aplicativos soltos na tela de aplicativos, sem pastas.
       # Modo escuro.
       settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+      # Papel de parede padrão (os demais ficam em Configurações > Aparência).
+      settings."org/gnome/desktop/background" = {
+        picture-uri = "file://${papeis}/share/backgrounds/adv-br/padrao";
+        picture-uri-dark = "file://${papeis}/share/backgrounds/adv-br/padrao";
+        picture-options = "zoom";
+      };
+      settings."org/gnome/desktop/screensaver".picture-uri = "file://${papeis}/share/backgrounds/adv-br/padrao";
       # Atalhos: Ctrl+Alt+T abre o terminal; Ctrl+Print tira uma captura de
       # tela e a abre no Gradia, para recortar, marcar e destacar.
       settings."org/gnome/settings-daemon/plugins/media-keys".custom-keybindings = [

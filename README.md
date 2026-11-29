@@ -10,6 +10,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **Boot gráfico** com Plymouth, que também pede a senha do disco criptografado.
 - **Extensões do GNOME** já ligadas: Dash to Dock (dock fixa), Blur my Shell (desfoque no painel e na visão geral), AppIndicator (ícones de Teams, Telegram, KeePassXC e outros na barra de cima, para continuarem rodando com a janela fechada), Alphabetical App Grid (aplicativos em ordem alfabética) e Weather O'Clock (o tempo ao lado do relógio; escolha a cidade no aplicativo Clima). Cada uma pode ser desligada no aplicativo Extensões.
 - **Doca** já arrumada: Firefox, Evolution, WhatsApp (ZapZap), Spotify, KeePassXC, Claude, ChatGPT, Antigravity, Arquivos e Terminal (o que não estiver instalado não aparece). **Programas padrão** por tipo de arquivo (PDF no Papers, `.docx` no Writer, links no navegador), botões de minimizar e maximizar nas janelas e **Encerrar sessão** sempre no menu de desligar.
+- **Papéis de parede** da coleção [dwt1/wallpapers](https://gitlab.com/dwt1/wallpapers), todos instalados, com um deles como padrão; os demais ficam em Configurações > Aparência.
 - **Terminal Ptyxis**, além do Console, com o atalho **Ctrl+Alt+T**: abre direto nos contêineres do Distrobox e do Podman.
 - **Gradia**, para capturas de tela com recorte, setas e destaques: **Ctrl+Print** tira a captura e já a abre nele (a tecla Print continua com a captura do GNOME).
 - **Certificado digital**

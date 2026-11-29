@@ -22,3 +22,4 @@ O jeito de funcionar segue o do Bluefin: atualizações automáticas que só ent
 - **Antigravity.** O pacote `antigravity` do nixpkgs é o Antigravity IDE, um editor no estilo do VS Code. A central de agentes do Google, o Antigravity 2.0, só existe no FlatPark.
 - **yt-dlp com Node.js.** No nixpkgs, o yt-dlp usa o Deno para os vídeos do YouTube. Em novembro de 2026, o Deno do NixOS 26.05 deixou de compilar e não estava no cache, o que derrubava a instalação; o yt-dlp passou a usar o Node.js.
 - **Ramo estável.** Os computadores seguem o ramo `estavel`, que só avança quando a avaliação automática do `main` passa.
+- **Papéis de parede.** A coleção [dwt1/wallpapers](https://gitlab.com/dwt1/wallpapers) entra empacotada no Nix, numa revisão fixa: tudo instalado de uma vez, sem programa baixando nada depois. O padrão é escolhido a partir da revisão, então muda quando a coleção é atualizada no projeto.
