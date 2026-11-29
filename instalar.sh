@@ -41,8 +41,10 @@ sed "s/@HOST@/$host/" "$ADV_BR_MODELO/flake.nix" > "$dir/flake.nix"
 sed "s/@USUARIO@/$usuario/" "$ADV_BR_MODELO/adv-br.nix" > "$dir/adv-br.nix"
 chmod 644 "$dir/flake.nix" "$dir/adv-br.nix"
 
-# Escolha dos extras, numa lista para marcar (com espaço) e confirmar (com
-# Enter). Sem terminal (ou com Esc), ficam os padrões do adv-br.nix.
+# Escolha dos extras. Numa janela do GNOME (zenity), aberta na sessão de quem
+# rodou o sudo; sem ela, numa lista no próprio terminal (dialog). Cancelar
+# interrompe a instalação sem mudar nada; sem nenhuma das duas, ficam os
+# padrões do adv-br.nix.
 declare -A rotulos=(
   [ia]="Inteligência artificial"
   [terminal]="Terminal"
@@ -59,23 +61,79 @@ declare -A rotulos=(
   [celular]="Celular"
   [jogos]="Jogos"
 )
-if [ -t 0 ] && [ -t 1 ]; then
-  nomes=()
-  itens=()
-  while IFS='|' read -r nome valor descricao; do
-    [ -n "${rotulos[$nome]:-}" ] || continue
-    nomes+=("$nome")
-    if [ "$valor" = true ]; then estado=ON; else estado=OFF; fi
-    itens+=("${rotulos[$nome]}" "$descricao" "$estado")
-  done < <(sed -nE 's/^      ([A-Za-z]+) = (true|false); # (.*)$/\1|\2|\3/p' "$dir/adv-br.nix")
-  if escolhidos=$(whiptail --title "nixos-adv-br: programas extras" --separate-output \
-    --checklist "Além da instalação básica, quais programas instalar?\nEspaço marca ou desmarca; Enter confirma. Dá para mudar depois no $dir/adv-br.nix." \
-    24 110 14 "${itens[@]}" 3>&1 1>&2 2>&3); then
-    for nome in "${nomes[@]}"; do
-      if grep -qxF "${rotulos[$nome]}" <<<"$escolhidos"; then valor=true; else valor=false; fi
-      sed -i -E "s/^(      $nome = )(true|false);/\1$valor;/" "$dir/adv-br.nix"
-    done
+nomes=()
+valores=()
+descricoes=()
+while IFS='|' read -r nome valor descricao; do
+  [ -n "${rotulos[$nome]:-}" ] || continue
+  nomes+=("$nome")
+  valores+=("$valor")
+  descricoes+=("$descricao")
+done < <(sed -nE 's/^      ([A-Za-z]+) = (true|false); # (.*)$/\1|\2|\3/p' "$dir/adv-br.nix")
+
+titulo="nixos-adv-br: programas extras"
+pergunta="Além da instalação básica, quais programas instalar? Dá para mudar depois no $dir/adv-br.nix."
+escolhidos=""
+escolheu=false
+cancelou=false
+erros="$(mktemp)"
+
+# A sessão gráfica de quem rodou o sudo.
+uid="$(id -u "$usuario")"
+wayland="$(find "/run/user/$uid" -maxdepth 1 -name 'wayland-*' ! -name '*.lock' -print -quit 2>/dev/null || true)"
+if [ -n "$wayland" ]; then
+  linhas=()
+  for k in "${!nomes[@]}"; do
+    if [ "${valores[$k]}" = true ]; then marcado=TRUE; else marcado=FALSE; fi
+    linhas+=("$marcado" "${rotulos[${nomes[$k]}]}" "${descricoes[$k]}")
+  done
+  resultado=0
+  escolhidos=$(runuser -u "$usuario" -- env XDG_RUNTIME_DIR="/run/user/$uid" \
+    WAYLAND_DISPLAY="${wayland##*/}" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
+    zenity --list --checklist --title="$titulo" --text="$pergunta" \
+    --width=900 --height=620 --separator=$'\n' \
+    --ok-label="Instalar" --cancel-label="Cancelar" \
+    --column="" --column="Categoria" --column="Programas" "${linhas[@]}" 2>"$erros") || resultado=$?
+  if [ "$resultado" -eq 0 ]; then
+    escolheu=true
+  elif [ "$resultado" -eq 1 ] && ! grep -qi 'display' "$erros"; then
+    # Cancelar ou fechar a janela (sem erro de tela).
+    cancelou=true
   fi
+fi
+if [ "$escolheu" = false ] && [ "$cancelou" = false ] && [ -t 0 ] && [ -t 1 ]; then
+  colunas=$(tput cols 2>/dev/null || echo 80)
+  altura=$(tput lines 2>/dev/null || echo 24)
+  itens=()
+  for k in "${!nomes[@]}"; do
+    if [ "${valores[$k]}" = true ]; then estado=on; else estado=off; fi
+    itens+=("${rotulos[${nomes[$k]}]}" "${descricoes[$k]}" "$estado")
+  done
+  resultado=0
+  escolhidos=$(dialog --stdout --separate-output --title "$titulo" \
+    --ok-label "Instalar" --cancel-label "Cancelar" \
+    --checklist "$pergunta\nEspaço marca ou desmarca; Enter confirma." \
+    $((altura - 2)) $((colunas - 4)) $((altura - 10)) "${itens[@]}") || resultado=$?
+  clear
+  if [ "$resultado" -eq 0 ]; then
+    escolheu=true
+  else
+    cancelou=true
+  fi
+fi
+rm -f "$erros"
+
+if [ "$cancelou" = true ]; then
+  rm -f "$dir/flake.nix" "$dir/adv-br.nix"
+  echo "Instalação cancelada. Nada mudou no sistema."
+  exit 1
+fi
+
+if [ "$escolheu" = true ]; then
+  for nome in "${nomes[@]}"; do
+    if grep -qxF "${rotulos[$nome]}" <<<"$escolhidos"; then valor=true; else valor=false; fi
+    sed -i -E "s/^(      $nome = )(true|false);/\1$valor;/" "$dir/adv-br.nix"
+  done
 fi
 
 # No VMware, as ferramentas de convidado (tela, área de transferência, pastas).

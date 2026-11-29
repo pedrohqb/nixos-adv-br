@@ -29,7 +29,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **Fontes** Noto (com emoji), DejaVu, Open Sans e equivalentes do Book Antiqua, Palatino, Bookman e Century Gothic, além das do Word. **Bluetooth**, **atualização de firmware** (BIOS, SSD e outros) e memória comprimida (zram).
 - **Atualização automática** semanal do sistema e dos programas. A nova versão entra no boot seguinte e não interrompe o trabalho. Se uma atualização falhar, aparece um aviso na tela, e o sistema continua o mesmo. Se algo der errado depois, basta escolher a versão anterior no menu de boot.
 - **Pronto para máquina virtual**: as ferramentas de convidado do GNOME Boxes e do virt-manager (QEMU), do VirtualBox, do VMware e do Hyper-V já vêm ligadas, para a tela acompanhar o tamanho da janela, copiar e colar entre a VM e o computador e usar pastas compartilhadas. No QEMU, use o vídeo **Virtio** (o padrão do GNOME Boxes).
-- **Extras**, por categoria, escolhidos numa lista durante a instalação (e depois no `adv-br.nix`; veja [Opções](#opções)):
+- **Extras**, por categoria, escolhidos numa janela durante a instalação (e depois no `adv-br.nix`; veja [Opções](#opções)):
   - **inteligência artificial** (ligada): Claude, ChatGPT, Antigravity (a central de agentes do Google), Claude Code, Codex e o Antigravity CLI (`agy`, instalado pelo instalador da Google na primeira sessão e atualizado pelo próprio `agy update`);
   - **áudio e vídeo:** Audacity, Kdenlive e OBS Studio;
   - **comunicação:** Discord;
@@ -67,7 +67,7 @@ Conecte-se à internet, abra o **Console** (o terminal do GNOME) e rode:
 sudo nix --extra-experimental-features "nix-command flakes" run --refresh github:pedrohqb/nixos-adv-br/estavel
 ```
 
-Ele pede a sua senha e mostra uma lista dos programas extras (inteligência artificial, jogos, máquinas virtuais etc.): marque com a barra de espaço os que quiser e confirme com Enter. Depois, leva um bom tempo na primeira vez, porque baixa os programas. Quando terminar, reinicie.
+Ele pede a sua senha e abre uma janela com os programas extras (inteligência artificial, jogos, máquinas virtuais etc.): marque os que quiser e clique em **Instalar**. Depois, leva um bom tempo na primeira vez, porque baixa os programas. Quando terminar, reinicie.
 
 Os programas em Flatpak (Tessera e PJeOffice Pro, entre outros) são instalados em segundo plano depois do boot, assim que houver internet. Pode levar alguns minutos até aparecerem no menu.
 
