@@ -86,7 +86,8 @@ in
         pinta
         shotwell
 
-        # Inteligência Artificial (o Antigravity CLI ainda não está no nixpkgs)
+        # Inteligência Artificial (o Antigravity CLI, que não está no nixpkgs,
+        # vem pelo instalador da Google: ver adv-br-antigravity-cli abaixo)
         antigravity
         claude-code
         codex
@@ -175,6 +176,45 @@ in
 
     # Pastas de rede NFS (no Arquivos, pastas SMB do Windows já funcionam).
     boot.supportedFilesystems = lib.mkIf cfg.extras [ "nfs" ];
+
+    # Antigravity CLI (agy), pelo instalador oficial da Google, como no
+    # gnome.Brewfile: na primeira sessão de cada usuário, se ainda não houver
+    # ~/.local/bin/agy. O instalador confere o sha512 do programa, e o próprio
+    # agy se atualiza (`agy update`). O nix-ld deixa rodar o programa feito
+    # para outras distribuições; ~/.local/bin entra no PATH.
+    programs.nix-ld.enable = lib.mkIf cfg.extras true;
+    environment.localBinInPath = lib.mkIf cfg.extras true;
+    systemd.user.services.adv-br-antigravity-cli = lib.mkIf cfg.extras {
+      description = "Instala o Antigravity CLI (agy) pelo instalador da Google";
+      wantedBy = [ "default.target" ];
+      after = [ "network-online.target" ];
+      unitConfig = {
+        ConditionUser = "!@system";
+        ConditionPathExists = "!%h/.local/bin/agy";
+      };
+      path = with pkgs; [
+        bash
+        coreutils
+        curl
+        gnugrep
+        gnused
+        gnutar
+        gzip
+        which
+      ];
+      serviceConfig = {
+        Type = "oneshot";
+        # Sem internet, tenta de novo mais tarde.
+        Restart = "on-failure";
+        RestartSec = "15min";
+      };
+      script = ''
+        set -o pipefail
+        # As demais ferramentas que o instalador procura (ldd, uname...).
+        export PATH="$PATH:/run/current-system/sw/bin"
+        curl -fsSL https://antigravity.google/cli/install.sh | bash -s -- --skip-path --skip-aliases
+      '';
+    };
 
     # Busca de arquivos (locate), com o índice atualizado todo dia.
     services.locate.enable = cfg.extras;

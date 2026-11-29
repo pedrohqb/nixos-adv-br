@@ -30,7 +30,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **Extras** (os demais programas do [`gnome.Brewfile`](https://github.com/pedrohqb/brewfile), que dá para desligar):
   - **áudio e vídeo:** Audacity, Kdenlive e OBS Studio;
   - **imagens:** GIMP, Pinta, Shotwell e GraphicsMagick;
-  - **inteligência artificial:** Claude, ChatGPT, Antigravity, Claude Code e Codex;
+  - **inteligência artificial:** Claude, ChatGPT, Antigravity, Claude Code, Codex e o Antigravity CLI (`agy`, instalado pelo instalador da Google na primeira sessão, e atualizado pelo próprio `agy update`);
   - **desenvolvimento:** Git, GitHub CLI, Node.js e Meld;
   - **música e internet:** Spotify, Shortwave, qBittorrent e yt-dlp;
   - **comunicação e leitura:** Discord, BibleTime e Brasero;
