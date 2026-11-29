@@ -108,6 +108,16 @@ pjecalc = true;
 
 Outros programas vão no `/etc/nixos/configuration.nix`, em `environment.systemPackages`. Os nomes estão em <https://search.nixos.org/packages>.
 
+## Configuração pessoal (opcional)
+
+O nixos-adv-br cuida do sistema. Para deixar também a **sua conta** pronta — e-mail e agenda no Evolution, assinatura com a OAB, favoritos dos tribunais no navegador, extensões dos assinadores e do KeePassXC, doca, OneDrive, Joplin e preferências do GNOME —, há um exemplo com o [Home Manager](https://github.com/nix-community/home-manager) em [`exemplos/`](exemplos):
+
+1. Copie [`exemplos/home.nix`](exemplos/home.nix) para `/etc/nixos/home.nix` e troque os dados do bloco `eu` (nome, e-mail, OAB, usuário). Apague o que não quiser.
+2. Acrescente ao seu `/etc/nixos/flake.nix` as três partes marcadas com `(+)` em [`exemplos/flake.nix`](exemplos/flake.nix), com o seu usuário no lugar de `fulano`.
+3. Aplique: `sudo nixos-rebuild switch --flake /etc/nixos`.
+
+Senhas, códigos de verificação e QR codes continuam sendo feitos por você, no próprio programa, na primeira vez: o Evolution abre o login da Microsoft; a conta Google aparece em Configurações > Contas on-line pedindo para entrar; o OneDrive pede `onedrive` no Console uma vez. As contas de e-mail e os atalhos de pastas só são criados se ainda não existirem; depois disso, você muda tudo pelo próprio programa.
+
 ## Perguntas frequentes
 
 **O assinador diz que o programa não está instalado.** Feche o navegador por completo e abra de novo: ele só lê os assinadores ao iniciar. Se ainda assim não funcionar, confira se o assinador está em `assinadoresWeb` e se o navegador está em `navegadores`, no `/etc/nixos/adv-br.nix`.
