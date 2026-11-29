@@ -15,6 +15,7 @@ let
     weather-oclock # Weather O'Clock: o tempo ao lado do relógio (cidade escolhida no app Clima)
     blur-my-shell # Blur my Shell: desfoque no painel e na visão geral
     dash-to-dock # Dash to Dock: dock fixa
+    appindicator # AppIndicator: ícones na barra de cima (Teams, Telegram, KeePassXC...)
   ];
 in
 {
@@ -41,6 +42,8 @@ in
     # Extensões instaladas e já ligadas, como padrão do sistema: cada usuário
     # pode desligar no aplicativo Extensões.
     environment.systemPackages = extensoes;
+    # Regras do gnome-settings-daemon, recomendadas para os ícones na barra.
+    services.udev.packages = [ pkgs.gnome-settings-daemon ];
     programs.dconf.profiles.user.databases = [
       {
         settings."org/gnome/shell".enabled-extensions = map (e: e.extensionUuid) extensoes;

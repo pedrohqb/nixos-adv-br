@@ -170,6 +170,8 @@ in
       qemu.swtpm.enable = true;
     };
     programs.virt-manager.enable = cfg.extras;
+    # Passar um dispositivo USB (o token, por exemplo) para dentro da VM.
+    virtualisation.spiceUSBRedirection.enable = cfg.extras;
     virtualisation.podman.enable = cfg.extras;
 
     # Apps de Android. Depois da instalação, uma vez:

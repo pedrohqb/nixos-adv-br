@@ -8,6 +8,16 @@
 
 let
   cfg = config.adv-br;
+
+  marcaFalha = "/var/lib/adv-br/atualizacao-falhou";
+  avisar = lib.escapeShellArgs [
+    "notify-send"
+    "--urgency=critical"
+    "--icon=software-update-urgent"
+    "--app-name=Atualização do sistema"
+    "A atualização do sistema falhou"
+    "O computador continua funcionando como antes e uma nova tentativa será feita na próxima semana. Se o aviso se repetir, peça ajuda a quem cuida do seu computador (detalhes: journalctl -u nixos-upgrade)."
+  ];
 in
 {
   config = lib.mkIf cfg.enable {
@@ -41,6 +51,49 @@ in
       operation = "boot";
       dates = "weekly";
       persistent = true;
+    };
+
+    # Aviso na tela quando a atualização semanal falha. O sistema continua o
+    # mesmo de antes; o aviso aparece na hora para quem estiver usando e, até
+    # uma atualização dar certo, a cada login.
+    systemd.tmpfiles.rules = lib.mkIf cfg.atualizacaoAutomatica [
+      "d /var/lib/adv-br 0755 root root -"
+    ];
+    systemd.services.nixos-upgrade = lib.mkIf cfg.atualizacaoAutomatica {
+      onFailure = [ "adv-br-atualizacao-falhou.service" ];
+      postStart = "rm -f ${marcaFalha}";
+    };
+    systemd.services.adv-br-atualizacao-falhou = lib.mkIf cfg.atualizacaoAutomatica {
+      description = "Registra e avisa que a atualização do sistema falhou";
+      serviceConfig.Type = "oneshot";
+      path = with pkgs; [
+        coreutils
+        util-linux
+        libnotify
+      ];
+      script = ''
+        date '+%d/%m/%Y %H:%M' > ${marcaFalha}
+        for dir in /run/user/*; do
+          uid="''${dir##*/}"
+          [ "$uid" -ge 1000 ] 2>/dev/null || continue
+          usuario="$(id -nu "$uid")" || continue
+          runuser -u "$usuario" -- env DBUS_SESSION_BUS_ADDRESS="unix:path=$dir/bus" \
+            ${avisar} || true
+        done
+      '';
+    };
+    systemd.user.services.adv-br-atualizacao-falhou = lib.mkIf cfg.atualizacaoAutomatica {
+      description = "Avisa, no login, que a última atualização do sistema falhou";
+      wantedBy = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      path = [ pkgs.libnotify ];
+      serviceConfig.Type = "oneshot";
+      script = ''
+        [ -e ${marcaFalha} ] || exit 0
+        sleep 10
+        ${avisar}
+      '';
     };
 
     # Impressora e scanner, inclusive os de rede e os que funcionam sem driver.
@@ -118,6 +171,16 @@ in
     # Bluetooth e atualização de firmware (BIOS, SSD etc.).
     hardware.bluetooth.enable = lib.mkDefault true;
     services.fwupd.enable = true;
+
+    # Dentro de uma máquina virtual (GNOME Boxes, virt-manager, Proxmox): a tela
+    # acompanha o tamanho da janela, copiar e colar funciona entre a VM e o
+    # computador, e as pastas compartilhadas aparecem. Fora de VM nada disso
+    # roda. (No VirtualBox e no Hyper-V, o instalador do NixOS já liga o
+    # equivalente; no VMware, o comando do nixos-adv-br.)
+    services.qemuGuest.enable = true;
+    services.spice-vdagentd.enable = true;
+    systemd.services.spice-vdagentd.unitConfig.ConditionVirtualization = "vm";
+    services.spice-webdavd.enable = true;
     fonts.fontDir.enable = true;
   };
 }

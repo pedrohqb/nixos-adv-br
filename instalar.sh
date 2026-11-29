@@ -32,6 +32,13 @@ sed "s/@HOST@/$host/" "$ADV_BR_MODELO/flake.nix" > "$dir/flake.nix"
 sed "s/@USUARIO@/$usuario/" "$ADV_BR_MODELO/adv-br.nix" > "$dir/adv-br.nix"
 chmod 644 "$dir/flake.nix" "$dir/adv-br.nix"
 
+# No VMware, as ferramentas de convidado (tela, área de transferência, pastas).
+# Nas VMs do QEMU (GNOME Boxes, virt-manager) o nixos-adv-br já cuida disso;
+# no VirtualBox e no Hyper-V, o instalador do NixOS.
+if [ "$(systemd-detect-virt 2>/dev/null)" = vmware ]; then
+  sed -i '$i\  virtualisation.vmware.guest.enable = true;' "$dir/adv-br.nix"
+fi
+
 echo "==> Aplicando a configuração (pode levar um bom tempo na primeira vez)"
 # --refresh: busca a versão atual do nixos-adv-br no GitHub, não a guardada
 # em cache pelo Nix (que vale por uma hora).

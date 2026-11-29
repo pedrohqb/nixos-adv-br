@@ -8,7 +8,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 
 - **GNOME completo**, com todos os aplicativos padrão: Arquivos, Editor de Texto, Papers (PDF), Calendário, Contatos, Digitalizador de Documentos, Calculadora, Clima e os demais.
 - **Boot gráfico** com Plymouth, que também pede a senha do disco criptografado.
-- **Extensões do GNOME** já ligadas: Dash to Dock (dock fixa), Blur my Shell (desfoque no painel e na visão geral) e Weather O'Clock (o tempo ao lado do relógio; escolha a cidade no aplicativo Clima). Cada uma pode ser desligada no aplicativo Extensões.
+- **Extensões do GNOME** já ligadas: Dash to Dock (dock fixa), Blur my Shell (desfoque no painel e na visão geral), AppIndicator (ícones de Teams, Telegram, KeePassXC e outros na barra de cima, para continuarem rodando com a janela fechada) e Weather O'Clock (o tempo ao lado do relógio; escolha a cidade no aplicativo Clima). Cada uma pode ser desligada no aplicativo Extensões.
 - **Certificado digital**
   - [Tessera](https://github.com/pedrohqb/tessera), o hub de tokens e cartões, com os drivers SafeNet, SafeSign, SerproID e ePass2003. O OpenSC, que atende muitos outros tokens e cartões, já vem embutido.
   - Os assinadores web **Web PKI**, **Softplan WebSigner** e **Certisign WebSigner**, usados no e-SAJ e em outros sistemas, instalados de forma nativa e já ligados aos navegadores.
@@ -24,7 +24,8 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **Firewall firewalld**, como no Fedora e no Bluefin: fechado para entrada, com zonas por rede (casa, trabalho, pública) e o programa Firewall para ajustes.
 - **VPN** OpenVPN, L2TP/IPsec, Cisco AnyConnect (OpenConnect) e WireGuard, configuradas em Configurações > Rede.
 - **Fontes** Noto (com emoji), DejaVu e Open Sans, além das do Word. **Bluetooth** e **atualização de firmware** (BIOS, SSD e outros).
-- **Atualização automática** semanal do sistema e dos programas. A nova versão entra no boot seguinte e não interrompe o trabalho. Se algo der errado, basta escolher a versão anterior no menu de boot.
+- **Atualização automática** semanal do sistema e dos programas. A nova versão entra no boot seguinte e não interrompe o trabalho. Se uma atualização falhar, aparece um aviso na tela, e o sistema continua o mesmo. Se algo der errado depois, basta escolher a versão anterior no menu de boot.
+- **Pronto para máquina virtual**: as ferramentas de convidado do GNOME Boxes e do virt-manager (QEMU), do VirtualBox, do VMware e do Hyper-V já vêm ligadas, para a tela acompanhar o tamanho da janela, copiar e colar entre a VM e o computador e usar pastas compartilhadas. No QEMU, use o vídeo **Virtio** (o padrão do GNOME Boxes).
 - **Extras** (os demais programas do [`gnome.Brewfile`](https://github.com/pedrohqb/brewfile), que dá para desligar):
   - **áudio e vídeo:** Audacity, Kdenlive e OBS Studio;
   - **imagens:** GIMP, Pinta, Shotwell e GraphicsMagick;
