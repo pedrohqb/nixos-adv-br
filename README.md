@@ -12,7 +12,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **Doca** já arrumada (navegador, Arquivos, Evolution, Agenda, Writer, Calc, Papers, Tessera e PJeOffice Pro), **programas padrão** por tipo de arquivo (PDF no Papers, `.docx` no Writer, links no navegador) e botões de minimizar e maximizar nas janelas.
 - **Certificado digital**
   - [Tessera](https://github.com/pedrohqb/tessera), o hub de tokens e cartões, com os drivers SafeNet, SafeSign, SerproID e ePass2003. O OpenSC, que atende muitos outros tokens e cartões, já vem embutido.
-  - Os assinadores web **Web PKI**, **Softplan WebSigner** e **Certisign WebSigner**, usados no e-SAJ e em outros sistemas, instalados de forma nativa e já ligados aos navegadores.
+  - Os assinadores web **Web PKI**, **Softplan WebSigner** e **Certisign WebSigner**, usados no e-SAJ e em outros sistemas, já ligados aos navegadores. Os programas vêm das extensões do Tessera no FlatPark, que acompanham as versões dos fornecedores.
   - **PJeOffice Pro**, para o PJe, e, opcionalmente, o **PJe-Calc**.
   - O serviço de leitura de cartão (pcscd).
 - **Navegadores** Firefox, Chromium e Brave, nativos. O Google Chrome e o Edge são opcionais.
@@ -39,7 +39,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
   - **celular:** GSConnect, que integra o celular Android ao GNOME (notificações, arquivos, área de transferência);
   - **terminal**, como no CachyOS: btop, glances, fastfetch, duf, micro, vim, tree, pv, rsync, wget, unzip, unrar, smartmontools, hdparm, hwinfo, ethtool, pciutils, usbutils, vainfo, glxinfo, dig, adb e `locate`, mais o Impression, para gravar ISO em pendrive. Do NixOS, vêm o `nh` (`nh os switch` aplica o sistema com saída legível) e o `nvd` (mostra o que mudou entre duas versões).
 
-Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: o Tessera e os drivers dos tokens, o PJeOffice Pro (que abre sozinho com o GNOME, como o PJe exige), o PJe-Calc, o Flatseal (permissões dos Flatpaks) e, com `extras`, o Claude e o ChatGPT.
+Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: o Tessera, com os drivers dos tokens e os programas dos assinadores web, o PJeOffice Pro (que abre sozinho com o GNOME, como o PJe exige), o PJe-Calc, o Flatseal (permissões dos Flatpaks) e, com `extras`, o Claude e o ChatGPT.
 
 ## Instalação
 
@@ -121,9 +121,9 @@ Senhas, códigos de verificação e QR codes continuam sendo feitos por você, n
 
 ## Perguntas frequentes
 
-**O assinador diz que o programa não está instalado.** Feche o navegador por completo e abra de novo: ele só lê os assinadores ao iniciar. Se ainda assim não funcionar, confira se o assinador está em `assinadoresWeb` e se o navegador está em `navegadores`, no `/etc/nixos/adv-br.nix`.
+**O assinador diz que o programa não está instalado.** Logo depois da instalação, espere os Flatpaks terminarem de baixar (o programa do assinador vem com eles). Depois, feche o navegador por completo e abra de novo: ele só lê os assinadores ao iniciar. Se ainda assim não funcionar, confira se o assinador está em `assinadoresWeb` e se o navegador está em `navegadores`, no `/etc/nixos/adv-br.nix`.
 
-**O site do assinador mudou de versão e a atualização falhou.** A Lacuna e a Softplan só deixam a versão mais nova no ar, no mesmo endereço. Quando sai uma versão, o nixos-adv-br precisa ser atualizado com a nova soma de verificação. Até lá, o sistema continua com a versão anterior, que segue funcionando.
+**Saiu versão nova de um assinador.** Não é preciso fazer nada: o FlatPark acompanha os fornecedores toda semana, e a atualização automática dos Flatpaks traz a versão nova.
 
 **Uma atualização deu problema.** Reinicie e, no menu de boot, escolha a versão anterior. Para voltar de vez a ela: `sudo nixos-rebuild switch --rollback`.
 

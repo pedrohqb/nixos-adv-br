@@ -1,11 +1,17 @@
-# Assinadores web, nativos: Lacuna Web PKI, Softplan WebSigner (e-SAJ) e
-# Certisign WebSigner. São temporários: o e-SAJ deve ser descontinuado.
+# Assinadores web: Lacuna Web PKI, Softplan WebSigner (e-SAJ) e Certisign
+# WebSigner. São temporários: o e-SAJ deve ser descontinuado.
 #
 # Cada um tem duas partes: a extensão do navegador, que fala com o site, e um
-# programa, que a extensão abre por "native messaging". Aqui fica o programa,
-# baixado do fornecedor (com o sha256 fixado, os mesmos do Tessera e do
-# distrobox-adv-br) e rodado num ambiente FHS: os da Lacuna são um único
-# arquivo .NET, que não pode ser alterado com patchelf.
+# programa, que a extensão abre por "native messaging". O programa vem das
+# extensões do Tessera no FlatPark (io.github.pedrohqb.Tessera.Signer.*,
+# instaladas em certificado.nix): o FlatPark acompanha as versões dos
+# fornecedores toda semana, e o Flatpak baixa o pacote do fornecedor na
+# instalação, confere o sha256 e o desempacota em extra/. Assim, uma versão
+# nova de um fornecedor não quebra a montagem do sistema.
+#
+# Os navegadores são nativos: aqui fica só o ambiente FHS que roda esse
+# programa direto da pasta do Flatpak (os da Lacuna são um único arquivo .NET,
+# que não pode ser alterado com patchelf).
 #
 # Os programas carregam libaetpkss.so.3 (a opção "Dispositivos SafeSign AET"
 # do plugin, ou "SafeSign" no da Certisign). Aqui esse nome é o
@@ -13,28 +19,9 @@
 { pkgs, lib }:
 
 let
-  # A Lacuna e a Softplan só mantêm o pacote mais recente na mesma URL: quando
-  # sai versão nova, o sha256 muda e é preciso atualizar aqui (o Tessera avisa
-  # por issue semanal, em docs/signers.md).
-  fontes = {
-    webpki = pkgs.fetchurl {
-      name = "webpki.deb";
-      url = "https://get.webpkiplugin.com/Downloads/2.17.0/setup-deb-64";
-      hash = "sha256-zyhGQbs3ht6m8wA/vLXAv4uDzJqzeXWqh/9ozcQqwvQ=";
-    };
-    softplan = pkgs.fetchurl {
-      name = "websigner.deb";
-      # O endereço do próprio CloudFront: websigner.softplan.com.br manda uma
-      # cadeia de certificados incompleta.
-      url = "https://d1qzl0w4epswjx.cloudfront.net/Downloads/2.15.0/webpki-chrome-64-deb";
-      hash = "sha256-BPpB6WLZHk1zN/RwdHlDe/Zg8ZBX+sY4KftGeE7ggok=";
-    };
-    certisign = pkgs.fetchurl {
-      name = "cswebsigner.deb";
-      url = "https://get.websignerplugin.com/Downloads/2.17.7/setup-deb-64";
-      hash = "sha256-BJgfBz9hrH6GYuwS89ab4cuAkBMYNpNaER751bASq/s=";
-    };
-  };
+  # Onde o Flatpak do sistema deixa cada extensão (`active` aponta para a
+  # versão atual).
+  extensao = nome: "/var/lib/flatpak/runtime/io.github.pedrohqb.Tessera.Signer.${nome}/x86_64/stable/active/files/extra";
 
   # libaetpkss.so.3 -> p11-kit-proxy.so (Web PKI e Softplan).
   aetpkssProxy = pkgs.runCommand "adv-br-libaetpkss" { } ''
@@ -62,23 +49,6 @@ let
     '';
     installPhase = "install -Dm755 libaetpkss.so.3 -t $out/lib";
   };
-
-  # O conteúdo do pacote do fornecedor, sem alterar os binários.
-  desempacotar =
-    nome: fonte: extra:
-    pkgs.stdenvNoCC.mkDerivation {
-      name = "adv-br-${nome}-programa";
-      src = fonte;
-      nativeBuildInputs = [ pkgs.dpkg ];
-      dontUnpack = true;
-      dontFixup = true;
-      installPhase = ''
-        dpkg-deb -x $src deb
-        mkdir -p $out
-        cp -r deb/opt/. $out/
-        ${extra}
-      '';
-    };
 
   # Bibliotecas de que os programas precisam: .NET e Avalonia (Lacuna) e
   # GTK 3 (Certisign).
@@ -110,47 +80,35 @@ let
       nome,
       programa,
       aetpkss,
-      pasta ? null,
+      pasta,
     }:
     pkgs.buildFHSEnv {
       name = "adv-br-${nome}";
       targetPkgs = p: bibliotecas p ++ [ aetpkss ];
       runScript = pkgs.writeShellScript "adv-br-${nome}-iniciar" ''
+        if [ ! -e ${pasta}/${programa} ]; then
+          echo "adv-br: ${nome} ainda não instalado (extensão do Tessera no FlatPark)" >&2
+          exit 1
+        fi
         export LD_LIBRARY_PATH=/usr/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
-        ${lib.optionalString (pasta != null) "cd ${pasta}"}
-        exec ${programa} "$@"
+        cd ${pasta}
+        exec ./${programa} "$@"
       '';
     };
 
-  webpki = desempacotar "webpki" fontes.webpki "";
-  softplan = desempacotar "softplan" fontes.softplan "";
-
-  # Como no Tessera: o programa abre os diálogos em
-  # /opt/certisign-websigner/res/<nome>.glade; cada caminho é trocado, no
-  # próprio binário, por res/<nome>.glade (mais curto) e o programa roda da
-  # pasta que tem res/.
-  certisign = desempacotar "certisign" fontes.certisign ''
-    cd $out/certisign-websigner
-    old='/opt/certisign-websigner/res/[a-z_0-9]+\.glade'
-    grep -obUaE "$old" cswebsigner | while IFS=: read -r offset path; do
-      printf 'res/%s\000' "''${path##*/}" | dd of=cswebsigner bs=1 seek="$offset" conv=notrunc 2>/dev/null
-    done
-    if grep -qaE "$old" cswebsigner; then
-      echo "um caminho de diálogo ficou sem trocar" >&2
-      exit 1
-    fi
-  '';
-
-  # Os três assinadores: o nome do "native messaging host", o programa e as
-  # extensões autorizadas (as mesmas do signer.toml do Tessera).
+  # Os três assinadores: a extensão do Tessera, o nome do "native messaging
+  # host", o programa e as extensões de navegador autorizadas (as mesmas do
+  # signer.toml do Tessera).
   assinadores = {
     webpki = {
+      flatpak = "io.github.pedrohqb.Tessera.Signer.WebPKI";
       nome = "webpki";
       host = "com.lacunasoftware.webpki";
       descricao = "Lacuna Web PKI";
       programa = ambiente {
         nome = "webpki";
-        programa = "${webpki}/lacuna-webpki/webpki";
+        pasta = extensao "WebPKI";
+        programa = "webpki";
         aetpkss = aetpkssProxy;
       };
       chrome = [
@@ -163,12 +121,14 @@ let
       ];
     };
     softplan = {
+      flatpak = "io.github.pedrohqb.Tessera.Signer.SoftplanWebSigner";
       nome = "softplan-websigner";
       host = "br.com.softplan.webpki";
       descricao = "Softplan WebSigner";
       programa = ambiente {
         nome = "softplan-websigner";
-        programa = "${softplan}/softplan-websigner/websigner";
+        pasta = extensao "SoftplanWebSigner";
+        programa = "websigner";
         aetpkss = aetpkssProxy;
       };
       chrome = [ "bbafmabaelnnkondpfpjmdklbmfnbmol" ];
@@ -178,14 +138,17 @@ let
       ];
     };
     certisign = {
+      flatpak = "io.github.pedrohqb.Tessera.Signer.CertisignWebSigner";
       nome = "certisign-websigner";
       host = "br.com.certisign.websigner";
       descricao = "Certisign WebSigner";
       programa = ambiente {
         nome = "certisign-websigner";
-        programa = "./cswebsigner";
+        # Roda da pasta que tem res/, com os diálogos (ver apply_extra.sh do
+        # Tessera).
+        pasta = extensao "CertisignWebSigner";
+        programa = "cswebsigner";
         aetpkss = aetpkssSemConfianca;
-        pasta = "${certisign}/certisign-websigner";
       };
       chrome = [ "acfifjfajpekbmhmjppnmmjgmhjkildl" ];
       firefox = [ "websigner@certisign.com.br" ];
