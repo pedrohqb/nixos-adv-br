@@ -121,7 +121,7 @@ in
       after = [ "graphical-session.target" ];
       unitConfig = {
         ConditionUser = "!@system";
-        ConditionPathExists = "!%h/.local/state/adv-br/doca-2";
+        ConditionPathExists = "!%h/.local/state/adv-br/doca-3";
       };
       serviceConfig.Type = "oneshot";
       script = ''
@@ -129,7 +129,7 @@ in
         ${pkgs.dconf}/bin/dconf reset -f /org/gnome/desktop/app-folders/
         ${pkgs.dconf}/bin/dconf reset /org/gnome/shell/app-picker-layout
         mkdir -p "$HOME/.local/state/adv-br"
-        touch "$HOME/.local/state/adv-br/doca-2"
+        touch "$HOME/.local/state/adv-br/doca-3"
       '';
     };
 
@@ -170,7 +170,15 @@ in
         command = "gradia --screenshot=INTERACTIVE";
         binding = "<Control>Print";
       };
-      settings."org/gnome/desktop/app-folders".folder-children = lib.gvariant.mkEmptyArray lib.gvariant.type.string;
+      # Com a lista de pastas vazia, o GNOME Shell recria as pastas padrão
+      # (Sistema, Utilitários) e as grava na conta; com uma pasta vazia na
+      # lista, ele não recria nada e não a mostra (pasta sem aplicativo fica
+      # escondida).
+      settings."org/gnome/desktop/app-folders".folder-children = [ "adv-br" ];
+      settings."org/gnome/desktop/app-folders/folders/adv-br" = {
+        name = "adv-br";
+        translate = false;
+      };
       settings."org/gnome/shell" = {
           # Com `extras.celular`, também o GSConnect.
           enabled-extensions =
