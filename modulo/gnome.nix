@@ -133,6 +133,8 @@ in
 
     environment.systemPackages = extensoes ++ [
       pkgs.ptyxis
+      # Capturas de tela com recorte, setas, destaques e fundo (Ctrl+Print)
+      pkgs.gradia
     ];
     # Regras do gnome-settings-daemon, recomendadas para os ícones na barra.
     services.udev.packages = [ pkgs.gnome-settings-daemon ];
@@ -141,6 +143,22 @@ in
         # Todos os aplicativos soltos na tela de aplicativos, sem pastas.
       # Modo escuro.
       settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+      # Atalhos: Ctrl+Alt+T abre o terminal; Ctrl+Print tira uma captura de
+      # tela e a abre no Gradia, para recortar, marcar e destacar.
+      settings."org/gnome/settings-daemon/plugins/media-keys".custom-keybindings = [
+        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/adv-br-terminal/"
+        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/adv-br-gradia/"
+      ];
+      settings."org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/adv-br-terminal" = {
+        name = "Terminal";
+        command = "ptyxis --new-window";
+        binding = "<Control><Alt>t";
+      };
+      settings."org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/adv-br-gradia" = {
+        name = "Captura de tela no Gradia";
+        command = "gradia --screenshot=INTERACTIVE";
+        binding = "<Control>Print";
+      };
       settings."org/gnome/desktop/app-folders".folder-children = lib.gvariant.mkEmptyArray lib.gvariant.type.string;
       settings."org/gnome/shell" = {
           # Com `extras.celular`, também o GSConnect.
