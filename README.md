@@ -37,7 +37,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
   - **sistema:** Extension Manager, Mission Center, Warehouse e Gear Lever;
   - **virtualização:** virt-manager (com o token passando para dentro da VM pelo USB), Bottles, DistroShelf e Distrobox (com Podman) e Waydroid, para apps de Android (rode `sudo waydroid init` uma vez);
   - **celular:** GSConnect, que integra o celular Android ao GNOME (notificações, arquivos, área de transferência);
-  - **terminal**, como no CachyOS: btop, glances, fastfetch, duf, micro, vim, tree, pv, rsync, wget, unzip, unrar, smartmontools, hdparm, hwinfo, ethtool, pciutils, usbutils, vainfo, glxinfo, dig, adb e `locate`, mais o Impression, para gravar ISO em pendrive. Do NixOS, vêm o `nh` (`nh os switch` aplica o sistema com saída legível) e o `nvd` (mostra o que mudou entre duas versões).
+  - **terminal**, como no CachyOS, só os de uso diário: btop, fastfetch, duf, micro, tree, pv, rsync, wget, unzip, unrar, lsusb, lspci, dig, adb e `locate`, mais o pavucontrol e o Impression, para gravar ISO em pendrive. Do NixOS, vêm o `nh` (`nh os switch` aplica o sistema com saída legível) e o `nvd` (mostra o que mudou entre duas versões). Para um comando de diagnóstico que não vem instalado, `nix shell nixpkgs#hdparm` (por exemplo) o traz na hora.
 
 Os programas são **nativos** (do nixpkgs) sempre que possível. Em Flatpak só vai o que não existe no nixpkgs: o Tessera, com os drivers dos tokens e os programas dos assinadores web, o PJeOffice Pro (que abre sozinho com o GNOME, como o PJe exige), o PJe-Calc, o Flatseal (permissões dos Flatpaks) e, com `extras`, o Claude e o ChatGPT.
 

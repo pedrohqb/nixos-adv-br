@@ -115,15 +115,15 @@ in
         distroshelf
         distrobox
 
-        # Equivalentes do CachyOS (https://github.com/pedrohqb/package-list)
+        # Equivalentes do CachyOS (https://github.com/pedrohqb/package-list), só
+        # os de uso diário. Os de diagnóstico (hdparm, dmidecode, smartctl,
+        # vainfo...) ficam para quando precisar: `nix shell nixpkgs#hdparm`.
         # Monitoramento
         btop
         duf
         fastfetch
-        glances
-        # Editores (o nano já vem no NixOS)
+        # Editor (o nano já vem no NixOS)
         micro
-        vim
         # Arquivos
         pv
         rsync
@@ -131,23 +131,11 @@ in
         unrar
         unzip
         wget
-        # Hardware e disco
-        ethtool
-        hdparm
-        dmidecode
-        hwinfo
-        lsscsi
+        # Identificar um token ou outro dispositivo (lsusb, lspci)
         pciutils
-        sg3_utils
-        smartmontools
         usbutils
         # Áudio: controle por aplicativo e por saída
         pavucontrol
-        # Disquetes e imagens FAT (mcopy, mdir)
-        mtools
-        # Vídeo (diagnóstico: vainfo e glxinfo)
-        libva-utils
-        mesa-demos
         # Rede (dig, nslookup)
         dnsutils
         # Gravar ISO em pendrive (no lugar do Ventoy e do ISO Image Writer)
