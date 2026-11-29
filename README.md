@@ -8,8 +8,9 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 
 - **GNOME completo**, com todos os aplicativos padrão: Arquivos, Editor de Texto, Papers (PDF), Calendário, Contatos, Digitalizador de Documentos, Calculadora, Clima e os demais.
 - **Boot gráfico** com Plymouth, que também pede a senha do disco criptografado.
-- **Extensões do GNOME** já ligadas: Dash to Dock (dock fixa), Blur my Shell (desfoque no painel e na visão geral), AppIndicator (ícones de Teams, Telegram, KeePassXC e outros na barra de cima, para continuarem rodando com a janela fechada) e Weather O'Clock (o tempo ao lado do relógio; escolha a cidade no aplicativo Clima). Cada uma pode ser desligada no aplicativo Extensões.
-- **Doca** já arrumada (navegador, Arquivos, Evolution, Agenda, Writer, Calc, Papers, Tessera e PJeOffice Pro), **programas padrão** por tipo de arquivo (PDF no Papers, `.docx` no Writer, links no navegador) e botões de minimizar e maximizar nas janelas.
+- **Extensões do GNOME** já ligadas: Dash to Dock (dock fixa), Blur my Shell (desfoque no painel e na visão geral), AppIndicator (ícones de Teams, Telegram, KeePassXC e outros na barra de cima, para continuarem rodando com a janela fechada), Alphabetical App Grid (aplicativos em ordem alfabética) e Weather O'Clock (o tempo ao lado do relógio; escolha a cidade no aplicativo Clima). Cada uma pode ser desligada no aplicativo Extensões.
+- **Doca** já arrumada: Firefox, Evolution, WhatsApp (ZapZap), Spotify, KeePassXC, Claude, ChatGPT, Antigravity, Arquivos e Terminal (o que não estiver instalado não aparece). **Programas padrão** por tipo de arquivo (PDF no Papers, `.docx` no Writer, links no navegador), botões de minimizar e maximizar nas janelas e **Encerrar sessão** sempre no menu de desligar.
+- **Terminal Ptyxis**, como no Bluefin e no Fedora, no lugar do Console: abre direto nos contêineres do Distrobox e do Podman.
 - **Certificado digital**
   - [Tessera](https://github.com/pedrohqb/tessera), o hub de tokens e cartões, com os drivers SafeNet, SafeSign, SerproID e ePass2003. O OpenSC, que atende muitos outros tokens e cartões, já vem embutido.
   - Os assinadores web **Web PKI**, **Softplan WebSigner** e **Certisign WebSigner**, usados no e-SAJ e em outros sistemas, já ligados aos navegadores. Os programas vêm das extensões do Tessera no FlatPark, que acompanham as versões dos fornecedores.
@@ -28,7 +29,7 @@ Você instala o NixOS pelo instalador gráfico, como qualquer sistema, e depois 
 - **Atualização automática** semanal do sistema e dos programas. A nova versão entra no boot seguinte e não interrompe o trabalho. Se uma atualização falhar, aparece um aviso na tela, e o sistema continua o mesmo. Se algo der errado depois, basta escolher a versão anterior no menu de boot.
 - **Pronto para máquina virtual**: as ferramentas de convidado do GNOME Boxes e do virt-manager (QEMU), do VirtualBox, do VMware e do Hyper-V já vêm ligadas, para a tela acompanhar o tamanho da janela, copiar e colar entre a VM e o computador e usar pastas compartilhadas. No QEMU, use o vídeo **Virtio** (o padrão do GNOME Boxes).
 - **Extras**, por categoria, como no [`gnome.Brewfile`](https://github.com/pedrohqb/brewfile) (cada uma se liga ou desliga no `adv-br.nix`; veja [Opções](#opções)):
-  - **inteligência artificial** (ligada): Claude, ChatGPT, Antigravity, Claude Code, Codex e o Antigravity CLI (`agy`, instalado pelo instalador da Google na primeira sessão e atualizado pelo próprio `agy update`);
+  - **inteligência artificial** (ligada): Claude, ChatGPT, Antigravity (a central de agentes do Google), Claude Code, Codex e o Antigravity CLI (`agy`, instalado pelo instalador da Google na primeira sessão e atualizado pelo próprio `agy update`);
   - **sistema e manutenção** (ligada): Extension Manager, Mission Center, Warehouse, Gear Lever, pavucontrol, GraphicsMagick, rdfind, ripgrep e sysbench;
   - **áudio e vídeo:** Audacity, Kdenlive e OBS Studio;
   - **comunicação:** Discord;

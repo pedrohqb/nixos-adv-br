@@ -1,6 +1,6 @@
-# Inteligência Artificial: os aplicativos (Claude e ChatGPT em Flatpak, do
-# FlatPark; o Antigravity, nativo) e os agentes de terminal (Claude Code,
-# Codex e o Antigravity CLI).
+# Inteligência Artificial: os aplicativos (Claude, ChatGPT e Antigravity, em
+# Flatpak, do FlatPark, como no gnome.Brewfile) e os agentes de terminal
+# (Claude Code, Codex e o Antigravity CLI).
 {
   config,
   lib,
@@ -19,16 +19,18 @@ in
 {
   config = lib.mkIf (cfg.enable && cfg.extras.ia) {
     environment.systemPackages = with pkgs; [
-      antigravity
       claude-code
       codex
     ];
 
-    # Não existem no nixpkgs. Vêm por último na fila dos Flatpaks: se um
+    # Não existem no nixpkgs. O `antigravity` do nixpkgs é outro programa: o
+    # Antigravity IDE (no estilo do VS Code), não o Antigravity 2.0, a central
+    # de agentes do gnome.Brewfile. Vêm por último na fila dos Flatpaks: se um
     # deles falhar, não atrapalha o Tessera nem os drivers.
     services.flatpak.packages = lib.mkAfter [
       (flatpark "com.anthropic.ClaudeDesktop")
       (flatpark "com.openai.ChatGPT")
+      (flatpark "com.google.Antigravity")
     ];
 
     # Antigravity CLI (agy), pelo instalador oficial da Google, como no

@@ -16,6 +16,7 @@ let
     blur-my-shell # Blur my Shell: desfoque no painel e na visão geral
     dash-to-dock # Dash to Dock: dock fixa
     appindicator # AppIndicator: ícones na barra de cima (Teams, Telegram, KeePassXC...)
+    alphabetical-app-grid # Alphabetical App Grid: aplicativos em ordem alfabética
   ];
 
   # Arquivo .desktop de cada navegador.
@@ -58,17 +59,19 @@ let
     "text/calendar" = "org.gnome.Calendar.desktop";
   };
 
-  # Doca, da esquerda para a direita.
+  # Doca, da esquerda para a direita. O que não estiver instalado (Spotify sem
+  # `extras.musica`, por exemplo) simplesmente não aparece.
   doca = [
-    navegador
-    "org.gnome.Nautilus.desktop"
+    (if lib.elem "firefox" cfg.navegadores then desktopNavegador.firefox else navegador)
     "org.gnome.Evolution.desktop"
-    "org.gnome.Calendar.desktop"
-    "writer.desktop"
-    "calc.desktop"
-    "org.gnome.Papers.desktop"
-    "io.github.pedrohqb.Tessera.desktop"
-    "br.jus.cnj.PJeOfficePro.desktop"
+    "com.rtosta.zapzap.desktop"
+    "spotify.desktop"
+    "org.keepassxc.KeePassXC.desktop"
+    "com.anthropic.ClaudeDesktop.desktop"
+    "com.openai.ChatGPT.desktop"
+    "com.google.Antigravity.desktop"
+    "org.gnome.Nautilus.desktop"
+    "org.gnome.Ptyxis.desktop"
   ];
 in
 {
@@ -78,6 +81,10 @@ in
     services.displayManager.gdm.enable = lib.mkDefault true;
     services.desktopManager.gnome.enable = lib.mkDefault true;
     services.gnome.core-apps.enable = lib.mkDefault true;
+
+    # Terminal: o Ptyxis, como no Bluefin e no Fedora, no lugar do Console;
+    # ele abre direto nos contêineres do Distrobox e do Podman.
+    environment.gnome.excludePackages = [ pkgs.gnome-console ];
 
     # Boot gráfico com Plymouth; com o disco criptografado, a senha também é
     # pedida nele.
@@ -96,7 +103,7 @@ in
 
     # Extensões instaladas e já ligadas, como padrão do sistema: cada usuário
     # pode desligar no aplicativo Extensões.
-    environment.systemPackages = extensoes;
+    environment.systemPackages = extensoes ++ [ pkgs.ptyxis ];
     # Regras do gnome-settings-daemon, recomendadas para os ícones na barra.
     services.udev.packages = [ pkgs.gnome-settings-daemon ];
     programs.dconf.profiles.user.databases = [
@@ -107,6 +114,9 @@ in
             map (e: e.extensionUuid) extensoes
             ++ lib.optional cfg.extras.celular pkgs.gnomeExtensions.gsconnect.extensionUuid;
           favorite-apps = doca;
+          # "Encerrar sessão" sempre no menu de desligar, como em qualquer
+          # GNOME com mais de um usuário (com um só, o GNOME o esconde).
+          always-show-log-out = true;
         };
         # Botões de minimizar, maximizar e fechar, como no Bluefin e no Windows.
         settings."org/gnome/desktop/wm/preferences".button-layout = "appmenu:minimize,maximize,close";

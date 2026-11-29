@@ -241,17 +241,17 @@ in
     # Doca, da esquerda para a direita.
     "org/gnome/shell".favorite-apps = [
       desktopNavegador.${eu.navegador}
-      "org.gnome.Nautilus.desktop"
       "org.gnome.Evolution.desktop"
-      "org.gnome.Calendar.desktop"
-      "teams-for-linux.desktop"
       "com.rtosta.zapzap.desktop"
-      "writer.desktop"
-      "calc.desktop"
-      "onlyoffice-desktopeditors.desktop"
-      "org.gnome.Papers.desktop"
-      "com.github.jeromerobert.pdfarranger.desktop"
       "org.keepassxc.KeePassXC.desktop"
+      "com.anthropic.ClaudeDesktop.desktop"
+      "com.openai.ChatGPT.desktop"
+      "org.gnome.Nautilus.desktop"
+      "org.gnome.Ptyxis.desktop"
+      # Troque, acrescente ou tire à vontade, por exemplo:
+      "teams-for-linux.desktop"
+      "writer.desktop"
+      "org.gnome.Papers.desktop"
       "io.github.pedrohqb.Tessera.desktop"
       "br.jus.cnj.PJeOfficePro.desktop"
     ];
